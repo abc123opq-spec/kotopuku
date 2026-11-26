@@ -39,6 +39,14 @@ export function save(state, storage) {
   }
 }
 
+// 積む前に使う state。前の保存に成功していれば読み直す（別のタブで進めた分を消さないため）。
+// 失敗していたら読み直さない（保存し損ねた分が、古い保存データで消えるため）
+export function latest(state, saved, storage) {
+  if (!saved) return state;
+  const fresh = load(storage);
+  return fresh.saved ? fresh.state : state;
+}
+
 export function reset(storage) {
   try {
     storage.removeItem(KEY);

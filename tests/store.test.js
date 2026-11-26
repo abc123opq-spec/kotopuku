@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { load, save, completeLesson, currentStreak, localDate, reset } from '../js/store.js';
+import { load, save, completeLesson, currentStreak, localDate, reset, latest } from '../js/store.js';
 
 function fakeStorage(initial = {}) {
   const map = new Map(Object.entries(initial));
@@ -119,4 +119,41 @@ test('reset は kotopuku を消す', () => {
 test('localDate は端末の現地日付', () => {
   assert.equal(localDate(new Date(2026, 0, 5)), '2026-01-05');
   assert.equal(localDate(new Date(2026, 11, 31, 23, 59)), '2026-12-31');
+});
+
+// 結果画面と同じ手順：読み直す → 積む → 保存する
+function finish(app, lessonId, correct, storage) {
+  app.state = completeLesson(latest(app.state, app.saved, storage), lessonId, correct, '2026-11-26');
+  app.saved = save(app.state, storage);
+}
+
+test('latest：書き込みだけ失敗する端末でも、2レッスン続けて積み上がる', () => {
+  const old = '{"v":1,"done":{"fr-l1-01":{"best":5}},"points":50,"streak":{"count":1,"last":"2026-11-25"}}';
+  const storage = { getItem: () => old, setItem() { throw new Error('full'); }, removeItem() {} };
+  const app = load(storage);
+  finish(app, 'en-l1-01', 9, storage);
+  finish(app, 'en-l1-02', 8, storage);
+  assert.deepEqual(Object.keys(app.state.done), ['fr-l1-01', 'en-l1-01', 'en-l1-02']);
+  assert.equal(app.state.points, 50 + 90 + 80);
+  assert.equal(app.saved, false);
+});
+
+test('latest：ふつうの端末では、別のタブで進めた分を読み直して残す', () => {
+  const storage = fakeStorage();
+  const app = load(storage);
+  finish(app, 'en-l1-01', 9, storage);
+  save(completeLesson(load(storage).state, 'zh-l1-01', 7, '2026-11-26'), storage); // 別のタブ
+  finish(app, 'en-l1-02', 8, storage);
+  assert.deepEqual(Object.keys(load(storage).state.done), ['en-l1-01', 'zh-l1-01', 'en-l1-02']);
+  assert.equal(load(storage).state.points, 240);
+});
+
+test('latest：localStorage が使えない端末でも積み上がる', () => {
+  for (const storage of [brokenStorage, undefined]) {
+    const app = load(storage);
+    finish(app, 'en-l1-01', 9, storage);
+    finish(app, 'en-l1-02', 8, storage);
+    assert.deepEqual(Object.keys(app.state.done), ['en-l1-01', 'en-l1-02']);
+    assert.equal(app.state.points, 170);
+  }
 });

@@ -1,7 +1,7 @@
 // 画面の切り替えと表示、マスコットの出し分け。
 import { LANGS, LEVELS, getLang } from './langs.js';
 import { buildSession, isOrderCorrect } from './quiz.js';
-import { load, save, completeLesson, currentStreak, localDate, reset } from './store.js';
+import { load, save, latest, completeLesson, currentStreak, localDate, reset } from './store.js';
 import { initVoices, hasVoice, speak, stop } from './speech.js';
 
 // マスコット画像の拡張子。PNG などに差し替えるときは、ここだけ直す
@@ -472,10 +472,7 @@ function startQuiz(lang, data, level, lesson) {
 
   function showResult() {
     stop();
-    // 別のタブで進めた分を消さないよう、積む前に読み直す
-    const fresh = load(storage);
-    if (fresh.saved) state = fresh.state; // 保存できない端末では、メモリ上の state を使い続ける
-    state = completeLesson(state, lesson.id, correct, localDate());
+    state = completeLesson(latest(state, saved, storage), lesson.id, correct, localDate());
     saved = save(state, storage);
     const good = correct >= GOOD_SCORE;
     const all = data.levels.flatMap((lv) => lv.lessons);

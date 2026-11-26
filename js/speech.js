@@ -5,6 +5,7 @@ const RATE = 0.9;
 const RATE_SLOW = 0.6;
 
 let voices = [];
+let current; // 読み上げ中のもの。持っておかないと、Chrome が片付けて onerror が来なくなることがある
 
 const norm = (code) => String(code).replace(/_/g, '-').toLowerCase();
 
@@ -45,7 +46,9 @@ export function speak(text, langId, { slow = false, onError } = {}) {
     return;
   }
   try {
-    synth.cancel();
+    // 何も読んでいないときの cancel は、Safari で次の音まで消すことがある
+    if (synth.speaking || synth.pending) synth.cancel();
+    synth.resume(); // 止まったままになっていることがあるので、読む前に起こす
     const u = new SpeechSynthesisUtterance(text);
     u.voice = voice;
     u.lang = voice.lang.replace(/_/g, '-');
@@ -54,6 +57,7 @@ export function speak(text, langId, { slow = false, onError } = {}) {
     u.onerror = (e) => {
       if (e.error !== 'interrupted' && e.error !== 'canceled') onError?.();
     };
+    current = u;
     synth.speak(u);
   } catch {
     onError?.();
