@@ -41,6 +41,7 @@ export function hasVoice(langId) {
 export function speak(text, langId, { slow = false, onError } = {}) {
   const synth = globalThis.speechSynthesis;
   const voice = voiceFor(langId);
+  const want = getLang(langId)?.speech;
   if (!synth || !voice) {
     onError?.();
     return;
@@ -50,8 +51,13 @@ export function speak(text, langId, { slow = false, onError } = {}) {
     if (synth.speaking || synth.pending) synth.cancel();
     synth.resume(); // 止まったままになっていることがあるので、読む前に起こす
     const u = new SpeechSynthesisUtterance(text);
-    u.voice = voice;
-    u.lang = voice.lang.replace(/_/g, '-');
+    // ぴったり合う声があるときは声を指定せず、端末の標準の声に任せる
+    // （Apple の端末は、一覧の先頭に機械的な声が並ぶことがある）
+    if (norm(voice.lang) === norm(want)) u.lang = want;
+    else {
+      u.voice = voice;
+      u.lang = voice.lang.replace(/_/g, '-');
+    }
     u.rate = slow ? RATE_SLOW : RATE;
     // 次の再生や画面の移動で止めたときの通知は、エラーとして扱わない
     u.onerror = (e) => {

@@ -36,10 +36,10 @@ test('speechSynthesis がない環境では声なし', () => {
 });
 
 // ここから下は、偽の speechSynthesis を置いて speak() を確かめる
-function fakeSynth({ speaking = false, pending = false } = {}) {
+function fakeSynth({ speaking = false, pending = false, voices = [{ lang: 'en-US', name: 'en' }] } = {}) {
   const synth = {
     speaking, pending, calls: [], spoken: [],
-    getVoices: () => [{ lang: 'en-US', name: 'en' }],
+    getVoices: () => voices,
     cancel() { synth.calls.push('cancel'); },
     resume() { synth.calls.push('resume'); },
     speak(u) { synth.calls.push('speak'); synth.spoken.push(u); },
@@ -92,4 +92,18 @@ test('speak：声のない言語と、speak が例外を出すときは onError 
   synth.speak = () => { throw new Error('x'); };
   speak('Hello', 'en', { onError: () => errors++ });
   assert.equal(errors, 2);
+});
+
+test('speak：ぴったり合う声があるときは声を指定せず、言語だけ伝える（Apple の端末で機械的な声が先に並ぶため）', () => {
+  const synth = fakeSynth({ voices: [{ lang: 'en-US', name: 'Eddy' }, { lang: 'en-US', name: 'Samantha' }] });
+  speak('Hello', 'en');
+  assert.equal(synth.spoken[0].voice, undefined);
+  assert.equal(synth.spoken[0].lang, 'en-US');
+});
+
+test('speak：同じ言語の別の地域の声しかないときは、その声を指定する', () => {
+  const synth = fakeSynth({ voices: [{ lang: 'zh_TW', name: 'tw' }] });
+  speak('你好', 'zh');
+  assert.equal(synth.spoken[0].voice.name, 'tw');
+  assert.equal(synth.spoken[0].lang, 'zh-TW');
 });
