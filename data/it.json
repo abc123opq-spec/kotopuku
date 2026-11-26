@@ -1,0 +1,265 @@
+{
+  "lang": "it",
+  "levels": [
+    { "id": "l1", "lessons": [
+      { "id": "it-l1-01", "title": "あいさつ", "items": [
+        { "text": "Buongiorno", "ja": "こんにちは（朝・昼）" },
+        { "text": "Buonasera", "ja": "こんばんは" },
+        { "text": "Grazie", "ja": "ありがとう" },
+        { "text": "Arrivederci", "ja": "さようなら" },
+        { "text": "Ciao, come stai?", "ja": "やあ、元気ですか？", "tokens": ["ciao", "come", "stai"] },
+        { "text": "Sto molto bene.", "ja": "とても元気です。", "tokens": ["sto", "molto", "bene"] },
+        { "text": "Sto bene, e tu?", "ja": "元気です、あなたは？", "tokens": ["sto", "bene", "e", "tu"] },
+        { "text": "Grazie per l'aiuto.", "ja": "手伝ってくれて、ありがとうございます。", "tokens": ["grazie", "per", "l'aiuto"] }
+      ] },
+      { "id": "it-l1-02", "title": "じこしょうかい", "items": [
+        { "text": "Piacere", "ja": "はじめまして" },
+        { "text": "un nome", "ja": "名前" },
+        { "text": "uno studente", "ja": "学生" },
+        { "text": "un insegnante", "ja": "先生" },
+        { "text": "Mi chiamo Yuki.", "ja": "私の名前はゆきです。", "tokens": ["mi", "chiamo", "Yuki"] },
+        { "text": "Sono di Osaka.", "ja": "大阪の出身です。", "tokens": ["sono", "di", "Osaka"] },
+        { "text": "Ho ventidue anni.", "ja": "22歳です。", "tokens": ["ho", "ventidue", "anni"] },
+        { "text": "Come ti chiami?", "ja": "あなたの名前は何ですか？", "tokens": ["come", "ti", "chiami"] }
+      ] },
+      { "id": "it-l1-03", "title": "かず", "items": [
+        { "text": "uno", "ja": "1" },
+        { "text": "sette", "ja": "7" },
+        { "text": "dieci", "ja": "10" },
+        { "text": "cento", "ja": "100" },
+        { "text": "Ho tre gatti.", "ja": "猫が3匹います。", "tokens": ["ho", "tre", "gatti"] },
+        { "text": "Sono cinque euro.", "ja": "5ユーロです。", "tokens": ["sono", "cinque", "euro"] },
+        { "text": "Siamo in quattro.", "ja": "私たちは4人です。", "tokens": ["siamo", "in", "quattro"] },
+        { "text": "Ho due biglietti.", "ja": "切符が2枚あります。", "tokens": ["ho", "due", "biglietti"] }
+      ] },
+      { "id": "it-l1-04", "title": "たべもの・のみもの", "items": [
+        { "text": "un caffè", "ja": "コーヒー" },
+        { "text": "una mela", "ja": "りんご" },
+        { "text": "un panino", "ja": "サンドイッチ" },
+        { "text": "una pizza", "ja": "ピザ" },
+        { "text": "Amo la pizza.", "ja": "ピザが大好きです。", "tokens": ["amo", "la", "pizza"] },
+        { "text": "Il caffè è buono.", "ja": "コーヒーはおいしいです。", "tokens": ["il", "caffè", "è", "buono"] },
+        { "text": "Bevo molta acqua.", "ja": "水をたくさん飲みます。", "tokens": ["bevo", "molta", "acqua"] },
+        { "text": "Mangio una mela.", "ja": "りんごを食べます。", "tokens": ["mangio", "una", "mela"] }
+      ] },
+      { "id": "it-l1-05", "title": "かぞくと ともだち", "items": [
+        { "text": "una madre", "ja": "母" },
+        { "text": "un padre", "ja": "父" },
+        { "text": "una sorella", "ja": "姉・妹" },
+        { "text": "un amico", "ja": "友だち" },
+        { "text": "Questa è mia madre.", "ja": "こちらは私の母です。", "tokens": ["questa", "è", "mia", "madre"] },
+        { "text": "Ho due fratelli.", "ja": "兄弟が2人います。", "tokens": ["ho", "due", "fratelli"] },
+        { "text": "Mio padre è alto.", "ja": "父は背が高いです。", "tokens": ["mio", "padre", "è", "alto"] },
+        { "text": "Ho un amico italiano.", "ja": "イタリア人の友だちがいます。", "tokens": ["ho", "un", "amico", "italiano"] }
+      ] }
+    ] },
+    { "id": "l2", "lessons": [
+      { "id": "it-l2-01", "title": "かいもの", "items": [
+        { "text": "Quanto costa?", "ja": "いくらですか？" },
+        { "text": "un negozio", "ja": "店" },
+        { "text": "una borsa", "ja": "かばん" },
+        { "text": "caro", "ja": "（ねだんが）高い" },
+        { "text": "Vorrei questa borsa.", "ja": "このかばんがほしいです。", "tokens": ["vorrei", "questa", "borsa"] },
+        { "text": "È troppo cara.", "ja": "高すぎます。", "tokens": ["è", "troppo", "cara"] },
+        { "text": "Posso pagare con la carta?", "ja": "カードで払えますか？", "tokens": ["posso", "pagare", "con", "la", "carta"] },
+        { "text": "Non ho contanti.", "ja": "現金を持っていません。", "tokens": ["non", "ho", "contanti"] }
+      ] },
+      { "id": "it-l2-02", "title": "カフェとレストラン", "items": [
+        { "text": "un tavolo", "ja": "テーブル" },
+        { "text": "un menù", "ja": "メニュー" },
+        { "text": "una forchetta", "ja": "フォーク" },
+        { "text": "un bicchiere", "ja": "コップ" },
+        { "text": "Avete un tavolo per due?", "ja": "2人の席はありますか？", "tokens": ["avete", "un", "tavolo", "per", "due"] },
+        { "text": "Vorrei un cappuccino.", "ja": "カプチーノをお願いします。", "tokens": ["vorrei", "un", "cappuccino"] },
+        { "text": "Non mangio carne.", "ja": "肉は食べません。", "tokens": ["non", "mangio", "carne"] },
+        { "text": "Posso avere il conto?", "ja": "お会計をお願いできますか？", "tokens": ["posso", "avere", "il", "conto"] }
+      ] },
+      { "id": "it-l2-03", "title": "みちと ばしょ", "items": [
+        { "text": "a sinistra", "ja": "左に" },
+        { "text": "dritto", "ja": "まっすぐ" },
+        { "text": "una stazione", "ja": "駅" },
+        { "text": "una farmacia", "ja": "薬局" },
+        { "text": "Dov'è la stazione?", "ja": "駅はどこですか？", "tokens": ["dov'è", "la", "stazione"] },
+        { "text": "Giri a destra.", "ja": "右に曲がってください。", "tokens": ["giri", "a", "destra"] },
+        { "text": "La banca è qui vicino.", "ja": "銀行はこの近くです。", "tokens": ["la", "banca", "è", "qui", "vicino"] },
+        { "text": "Non è lontano.", "ja": "遠くありません。", "tokens": ["non", "è", "lontano"] }
+      ] },
+      { "id": "it-l2-04", "title": "いちにちの すごしかた", "items": [
+        { "text": "svegliarsi", "ja": "起きる" },
+        { "text": "fare colazione", "ja": "朝ごはんを食べる" },
+        { "text": "fare la doccia", "ja": "シャワーを浴びる" },
+        { "text": "tornare a casa", "ja": "家に帰る" },
+        { "text": "Che ore sono?", "ja": "何時ですか？", "tokens": ["che", "ore", "sono"] },
+        { "text": "Sono le otto.", "ja": "8時です。", "tokens": ["sono", "le", "otto"] },
+        { "text": "Lavoro in ufficio.", "ja": "オフィスで働いています。", "tokens": ["lavoro", "in", "ufficio"] },
+        { "text": "Voglio andare a letto.", "ja": "寝たいです。", "tokens": ["voglio", "andare", "a", "letto"] }
+      ] },
+      { "id": "it-l2-05", "title": "すきなこと", "items": [
+        { "text": "un film", "ja": "映画" },
+        { "text": "un libro", "ja": "本" },
+        { "text": "una canzone", "ja": "歌" },
+        { "text": "uno sport", "ja": "スポーツ" },
+        { "text": "Mi piace leggere.", "ja": "読書が好きです。", "tokens": ["mi", "piace", "leggere"] },
+        { "text": "So suonare la chitarra.", "ja": "ギターが弾けます。", "tokens": ["so", "suonare", "la", "chitarra"] },
+        { "text": "Vorrei vedere un film.", "ja": "映画が見たいです。", "tokens": ["vorrei", "vedere", "un", "film"] },
+        { "text": "Non mi piace correre.", "ja": "走るのは好きではありません。", "tokens": ["non", "mi", "piace", "correre"] }
+      ] }
+    ] },
+    { "id": "l3", "lessons": [
+      { "id": "it-l3-01", "title": "りょこうと のりもの", "items": [
+        { "text": "un treno", "ja": "電車" },
+        { "text": "un aereo", "ja": "飛行機" },
+        { "text": "un biglietto", "ja": "切符" },
+        { "text": "una valigia", "ja": "スーツケース" },
+        { "text": "Il treno è in ritardo.", "ja": "電車が遅れています。", "tokens": ["il", "treno", "è", "in", "ritardo"] },
+        { "text": "Ho comprato un biglietto.", "ja": "切符を買いました。", "tokens": ["ho", "comprato", "un", "biglietto"] },
+        { "text": "Prendo sempre la metropolitana.", "ja": "いつも地下鉄に乗ります。", "tokens": ["prendo", "sempre", "la", "metropolitana"] },
+        { "text": "Siamo arrivati a Firenze.", "ja": "私たちはフィレンツェに着きました。", "tokens": ["siamo", "arrivati", "a", "Firenze"] }
+      ] },
+      { "id": "it-l3-02", "title": "てんきと きせつ", "items": [
+        { "text": "un ombrello", "ja": "傘" },
+        { "text": "una stagione", "ja": "季節" },
+        { "text": "caldo", "ja": "暑い" },
+        { "text": "freddo", "ja": "寒い" },
+        { "text": "Ha fatto molto caldo.", "ja": "とても暑かったです。", "tokens": ["ha", "fatto", "molto", "caldo"] },
+        { "text": "Il cielo è nuvoloso.", "ja": "空がくもっています。", "tokens": ["il", "cielo", "è", "nuvoloso"] },
+        { "text": "Ha piovuto tutto il giorno.", "ja": "一日中雨が降りました。", "tokens": ["ha", "piovuto", "tutto", "il", "giorno"] },
+        { "text": "Non ho preso l'ombrello.", "ja": "傘を持ってきませんでした。", "tokens": ["non", "ho", "preso", "l'ombrello"] }
+      ] },
+      { "id": "it-l3-03", "title": "よていと やくそく", "items": [
+        { "text": "un appuntamento", "ja": "約束" },
+        { "text": "domani", "ja": "明日" },
+        { "text": "stasera", "ja": "今夜" },
+        { "text": "occupato", "ja": "忙しい" },
+        { "text": "Hai tempo per un caffè?", "ja": "コーヒーを飲む時間はありますか？", "tokens": ["hai", "tempo", "per", "un", "caffè"] },
+        { "text": "Ci vediamo davanti al cinema.", "ja": "映画館の前で会いましょう。", "tokens": ["ci", "vediamo", "davanti", "al", "cinema"] },
+        { "text": "Devo lavorare fino a tardi.", "ja": "遅くまで働かなければなりません。", "tokens": ["devo", "lavorare", "fino", "a", "tardi"] },
+        { "text": "Non posso venire alla festa.", "ja": "パーティーに行けません。", "tokens": ["non", "posso", "venire", "alla", "festa"] }
+      ] },
+      { "id": "it-l3-04", "title": "きのうのこと", "items": [
+        { "text": "ieri", "ja": "昨日" },
+        { "text": "la settimana scorsa", "ja": "先週" },
+        { "text": "una cena", "ja": "夕ごはん" },
+        { "text": "un messaggio", "ja": "メッセージ" },
+        { "text": "Ho visto un bel film.", "ja": "いい映画を見ました。", "tokens": ["ho", "visto", "un", "bel", "film"] },
+        { "text": "Siamo andati al museo.", "ja": "私たちは美術館に行きました。", "tokens": ["siamo", "andati", "al", "museo"] },
+        { "text": "Ho dormito molto bene.", "ja": "とてもよく眠れました。", "tokens": ["ho", "dormito", "molto", "bene"] },
+        { "text": "Non ho fatto i compiti.", "ja": "宿題をしませんでした。", "tokens": ["non", "ho", "fatto", "i", "compiti"] }
+      ] },
+      { "id": "it-l3-05", "title": "たいちょう", "items": [
+        { "text": "un medico", "ja": "医者" },
+        { "text": "una medicina", "ja": "薬" },
+        { "text": "un raffreddore", "ja": "かぜ" },
+        { "text": "stanco", "ja": "疲れた" },
+        { "text": "Ho mal di testa.", "ja": "頭が痛いです。", "tokens": ["ho", "mal", "di", "testa"] },
+        { "text": "Ho preso un raffreddore.", "ja": "かぜをひきました。", "tokens": ["ho", "preso", "un", "raffreddore"] },
+        { "text": "Non mi sento bene.", "ja": "体の調子がよくありません。", "tokens": ["non", "mi", "sento", "bene"] },
+        { "text": "Devo andare dal medico.", "ja": "医者に行かなければなりません。", "tokens": ["devo", "andare", "dal", "medico"] }
+      ] }
+    ] },
+    { "id": "l4", "lessons": [
+      { "id": "it-l4-01", "title": "しごとと がっこう", "items": [
+        { "text": "un collega", "ja": "同僚" },
+        { "text": "una riunione", "ja": "会議" },
+        { "text": "un esame", "ja": "試験" },
+        { "text": "un'università", "ja": "大学" },
+        { "text": "Il mio capo è molto gentile.", "ja": "私の上司はとても親切です。", "tokens": ["il", "mio", "capo", "è", "molto", "gentile"] },
+        { "text": "La riunione è finita tardi.", "ja": "会議は遅くに終わりました。", "tokens": ["la", "riunione", "è", "finita", "tardi"] },
+        { "text": "Studio molto perché ho un esame.", "ja": "試験があるので、たくさん勉強します。", "tokens": ["studio", "molto", "perché", "ho", "un", "esame"] },
+        { "text": "Il mio ufficio è vicino alla stazione.", "ja": "私のオフィスは駅の近くにあります。", "tokens": ["il", "mio", "ufficio", "è", "vicino", "alla", "stazione"] }
+      ] },
+      { "id": "it-l4-02", "title": "ホテルと よやく", "items": [
+        { "text": "una camera", "ja": "部屋" },
+        { "text": "una prenotazione", "ja": "予約" },
+        { "text": "una chiave", "ja": "鍵" },
+        { "text": "un ascensore", "ja": "エレベーター" },
+        { "text": "Ho una prenotazione a nome Tanaka.", "ja": "田中の名前で予約しています。", "tokens": ["ho", "una", "prenotazione", "a", "nome", "Tanaka"] },
+        { "text": "Vorrei una camera per due notti.", "ja": "2泊で部屋をお願いします。", "tokens": ["vorrei", "una", "camera", "per", "due", "notti"] },
+        { "text": "A che ora è la colazione?", "ja": "朝食は何時ですか？", "tokens": ["a", "che", "ora", "è", "la", "colazione"] },
+        { "text": "Mi potrebbe chiamare un taxi?", "ja": "タクシーを呼んでいただけますか？", "tokens": ["mi", "potrebbe", "chiamare", "un", "taxi"] }
+      ] },
+      { "id": "it-l4-03", "title": "くらべる", "items": [
+        { "text": "più", "ja": "もっと" },
+        { "text": "piccolo", "ja": "小さい" },
+        { "text": "veloce", "ja": "速い" },
+        { "text": "migliore", "ja": "よりよい" },
+        { "text": "Roma è più grande di Firenze.", "ja": "ローマはフィレンツェより大きいです。", "tokens": ["Roma", "è", "più", "grande", "di", "Firenze"] },
+        { "text": "Il treno è più veloce dell'autobus.", "ja": "電車はバスより速いです。", "tokens": ["il", "treno", "è", "più", "veloce", "dell'autobus"] },
+        { "text": "Mio fratello è più alto di me.", "ja": "兄は私より背が高いです。", "tokens": ["mio", "fratello", "è", "più", "alto", "di", "me"] },
+        { "text": "Questa pizza è migliore di quella.", "ja": "このピザはあのピザよりおいしいです。", "tokens": ["questa", "pizza", "è", "migliore", "di", "quella"] }
+      ] },
+      { "id": "it-l4-04", "title": "たのむ・すすめる", "items": [
+        { "text": "per favore", "ja": "お願いします" },
+        { "text": "aiutare", "ja": "手伝う" },
+        { "text": "provare", "ja": "試す" },
+        { "text": "un consiglio", "ja": "アドバイス" },
+        { "text": "Mi potrebbe dare un consiglio?", "ja": "アドバイスをいただけますか？", "tokens": ["mi", "potrebbe", "dare", "un", "consiglio"] },
+        { "text": "Potrebbe parlare un po' più lentamente?", "ja": "もう少しゆっくり話していただけますか？", "tokens": ["potrebbe", "parlare", "un", "po'", "più", "lentamente"] },
+        { "text": "Ti consiglio di provare la pizza.", "ja": "ピザを食べてみるのがおすすめです。", "tokens": ["ti", "consiglio", "di", "provare", "la", "pizza"] },
+        { "text": "Perché non andiamo al mare?", "ja": "海に行きませんか？", "tokens": ["perché", "non", "andiamo", "al", "mare"] }
+      ] },
+      { "id": "it-l4-05", "title": "けいけん", "items": [
+        { "text": "mai", "ja": "一度も" },
+        { "text": "già", "ja": "もう" },
+        { "text": "una volta", "ja": "1回" },
+        { "text": "un viaggio", "ja": "旅行" },
+        { "text": "Sei mai stato in Giappone?", "ja": "日本に行ったことがありますか？", "tokens": ["sei", "mai", "stato", "in", "Giappone"] },
+        { "text": "Non ho mai visto la neve.", "ja": "雪を見たことが一度もありません。", "tokens": ["non", "ho", "mai", "visto", "la", "neve"] },
+        { "text": "Sono già stato a Venezia.", "ja": "ベネチアにはもう行ったことがあります。", "tokens": ["sono", "già", "stato", "a", "Venezia"] },
+        { "text": "Ho fatto un viaggio in Sicilia.", "ja": "シチリアを旅行しました。", "tokens": ["ho", "fatto", "un", "viaggio", "in", "Sicilia"] }
+      ] }
+    ] },
+    { "id": "l5", "lessons": [
+      { "id": "it-l5-01", "title": "いけんを いう", "items": [
+        { "text": "secondo me", "ja": "私の考えでは" },
+        { "text": "un'opinione", "ja": "意見" },
+        { "text": "Penso di sì", "ja": "そう思います" },
+        { "text": "Dipende", "ja": "場合によります" },
+        { "text": "Mi sembra una buona idea.", "ja": "いい考えだと思います。", "tokens": ["mi", "sembra", "una", "buona", "idea"] },
+        { "text": "È meglio prendere il treno.", "ja": "電車で行くほうがいいです。", "tokens": ["è", "meglio", "prendere", "il", "treno"] },
+        { "text": "Sono completamente d'accordo con te.", "ja": "あなたに完全に賛成です。", "tokens": ["sono", "completamente", "d'accordo", "con", "te"] },
+        { "text": "Il problema è che non abbiamo tempo.", "ja": "問題は、時間がないことです。", "tokens": ["il", "problema", "è", "che", "non", "abbiamo", "tempo"] }
+      ] },
+      { "id": "it-l5-02", "title": "りゆうと じょうけん", "items": [
+        { "text": "se", "ja": "もし" },
+        { "text": "quindi", "ja": "だから" },
+        { "text": "altrimenti", "ja": "そうでないと" },
+        { "text": "anche se", "ja": "たとえ〜でも" },
+        { "text": "Piove, quindi resto a casa.", "ja": "雨なので、家にいます。", "tokens": ["piove", "quindi", "resto", "a", "casa"] },
+        { "text": "Non esco perché sono stanco.", "ja": "疲れているので、出かけません。", "tokens": ["non", "esco", "perché", "sono", "stanco"] },
+        { "text": "Vado al mare solo se fa caldo.", "ja": "暑いときだけ、海に行きます。", "tokens": ["vado", "al", "mare", "solo", "se", "fa", "caldo"] },
+        { "text": "Prendi l'ombrello, altrimenti ti bagni.", "ja": "傘を持っていってください。そうでないと、ぬれます。", "tokens": ["prendi", "l'ombrello", "altrimenti", "ti", "bagni"] }
+      ] },
+      { "id": "it-l5-03", "title": "こまったとき", "items": [
+        { "text": "Aiuto!", "ja": "助けて" },
+        { "text": "un'ambulanza", "ja": "救急車" },
+        { "text": "un poliziotto", "ja": "警察官" },
+        { "text": "un incidente", "ja": "事故" },
+        { "text": "Ho perso il mio passaporto.", "ja": "パスポートをなくしました。", "tokens": ["ho", "perso", "il", "mio", "passaporto"] },
+        { "text": "Mi hanno rubato il portafoglio.", "ja": "財布を盗まれました。", "tokens": ["mi", "hanno", "rubato", "il", "portafoglio"] },
+        { "text": "Il mio telefono non funziona.", "ja": "私の携帯電話が使えません。", "tokens": ["il", "mio", "telefono", "non", "funziona"] },
+        { "text": "C'è stato un incidente stradale.", "ja": "交通事故がありました。", "tokens": ["c'è", "stato", "un", "incidente", "stradale"] }
+      ] },
+      { "id": "it-l5-04", "title": "きもちを つたえる", "items": [
+        { "text": "felice", "ja": "うれしい" },
+        { "text": "triste", "ja": "悲しい" },
+        { "text": "arrabbiato", "ja": "怒っている" },
+        { "text": "Mi dispiace", "ja": "ごめんなさい" },
+        { "text": "Sono molto felice di vederti.", "ja": "会えてとてもうれしいです。", "tokens": ["sono", "molto", "felice", "di", "vederti"] },
+        { "text": "Mi dispiace per il ritardo.", "ja": "遅れてごめんなさい。", "tokens": ["mi", "dispiace", "per", "il", "ritardo"] },
+        { "text": "Sono preoccupato per l'esame di domani.", "ja": "明日の試験が心配です。", "tokens": ["sono", "preoccupato", "per", "l'esame", "di", "domani"] },
+        { "text": "Grazie di cuore per il tuo aiuto.", "ja": "手伝ってくれて、心から感謝しています。", "tokens": ["grazie", "di", "cuore", "per", "il", "tuo", "aiuto"] }
+      ] },
+      { "id": "it-l5-05", "title": "これからの けいかく", "items": [
+        { "text": "un progetto", "ja": "計画" },
+        { "text": "un sogno", "ja": "夢" },
+        { "text": "l'anno prossimo", "ja": "来年" },
+        { "text": "risparmiare", "ja": "貯金する" },
+        { "text": "Ho intenzione di studiare all'estero.", "ja": "留学するつもりです。", "tokens": ["ho", "intenzione", "di", "studiare", "all'estero"] },
+        { "text": "Vorrei aprire un ristorante giapponese.", "ja": "日本料理のレストランを開きたいです。", "tokens": ["vorrei", "aprire", "un", "ristorante", "giapponese"] },
+        { "text": "Voglio risparmiare per comprare una macchina.", "ja": "車を買うために貯金したいです。", "tokens": ["voglio", "risparmiare", "per", "comprare", "una", "macchina"] },
+        { "text": "Penso di andare a vivere da solo.", "ja": "一人暮らしを始めようと思っています。", "tokens": ["penso", "di", "andare", "a", "vivere", "da", "solo"] }
+      ] }
+    ] }
+  ]
+}

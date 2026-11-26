@@ -1,0 +1,265 @@
+{
+  "lang": "zh",
+  "levels": [
+    { "id": "l1", "lessons": [
+      { "id": "zh-l1-01", "title": "あいさつ", "items": [
+        { "text": "你好", "reading": "nǐ hǎo", "ja": "こんにちは" },
+        { "text": "早上好", "reading": "zǎoshang hǎo", "ja": "おはようございます" },
+        { "text": "谢谢", "reading": "xièxie", "ja": "ありがとう" },
+        { "text": "再见", "reading": "zàijiàn", "ja": "さようなら" },
+        { "text": "你好吗？", "reading": "nǐ hǎo ma", "ja": "お元気ですか？", "tokens": ["你", "好", "吗"] },
+        { "text": "我很好。", "reading": "wǒ hěn hǎo", "ja": "私は元気です。", "tokens": ["我", "很", "好"] },
+        { "text": "我也很好。", "reading": "wǒ yě hěn hǎo", "ja": "私も元気です。", "tokens": ["我", "也", "很", "好"] },
+        { "text": "你们都好吗？", "reading": "nǐmen dōu hǎo ma", "ja": "みなさん、お元気ですか？", "tokens": ["你们", "都", "好", "吗"] }
+      ] },
+      { "id": "zh-l1-02", "title": "じこしょうかい", "items": [
+        { "text": "名字", "reading": "míngzi", "ja": "名前" },
+        { "text": "学生", "reading": "xuésheng", "ja": "学生" },
+        { "text": "老师", "reading": "lǎoshī", "ja": "先生" },
+        { "text": "日本人", "reading": "Rìběnrén", "ja": "日本人" },
+        { "text": "我叫田中。", "reading": "wǒ jiào Tiánzhōng", "ja": "私は田中といいます。", "tokens": ["我", "叫", "田中"] },
+        { "text": "我是日本人。", "reading": "wǒ shì Rìběnrén", "ja": "私は日本人です。", "tokens": ["我", "是", "日本人"] },
+        { "text": "我是学生。", "reading": "wǒ shì xuésheng", "ja": "私は学生です。", "tokens": ["我", "是", "学生"] },
+        { "text": "你叫什么名字？", "reading": "nǐ jiào shénme míngzi", "ja": "お名前は何ですか？", "tokens": ["你", "叫", "什么", "名字"] }
+      ] },
+      { "id": "zh-l1-03", "title": "かず", "items": [
+        { "text": "一", "reading": "yī", "ja": "1" },
+        { "text": "二", "reading": "èr", "ja": "2" },
+        { "text": "三", "reading": "sān", "ja": "3" },
+        { "text": "十", "reading": "shí", "ja": "10" },
+        { "text": "我二十岁。", "reading": "wǒ èrshí suì", "ja": "私は20歳です。", "tokens": ["我", "二十", "岁"] },
+        { "text": "现在八点。", "reading": "xiànzài bā diǎn", "ja": "今は8時です。", "tokens": ["现在", "八", "点"] },
+        { "text": "今天三号。", "reading": "jīntiān sān hào", "ja": "今日は3日です。", "tokens": ["今天", "三", "号"] },
+        { "text": "一共十个。", "reading": "yígòng shí ge", "ja": "全部で10個です。", "tokens": ["一共", "十", "个"] }
+      ] },
+      { "id": "zh-l1-04", "title": "たべもの・のみもの", "items": [
+        { "text": "水", "reading": "shuǐ", "ja": "水" },
+        { "text": "茶", "reading": "chá", "ja": "お茶" },
+        { "text": "米饭", "reading": "mǐfàn", "ja": "ごはん" },
+        { "text": "苹果", "reading": "píngguǒ", "ja": "りんご" },
+        { "text": "这是苹果。", "reading": "zhè shì píngguǒ", "ja": "これはりんごです。", "tokens": ["这", "是", "苹果"] },
+        { "text": "我吃米饭。", "reading": "wǒ chī mǐfàn", "ja": "私はごはんを食べます。", "tokens": ["我", "吃", "米饭"] },
+        { "text": "这里有水。", "reading": "zhèlǐ yǒu shuǐ", "ja": "ここに水があります。", "tokens": ["这里", "有", "水"] },
+        { "text": "我喜欢喝茶。", "reading": "wǒ xǐhuan hē chá", "ja": "私はお茶を飲むのが好きです。", "tokens": ["我", "喜欢", "喝", "茶"] }
+      ] },
+      { "id": "zh-l1-05", "title": "かぞくと ともだち", "items": [
+        { "text": "爸爸", "reading": "bàba", "ja": "お父さん" },
+        { "text": "妈妈", "reading": "māma", "ja": "お母さん" },
+        { "text": "哥哥", "reading": "gēge", "ja": "お兄さん" },
+        { "text": "朋友", "reading": "péngyou", "ja": "友だち" },
+        { "text": "这是我妈妈。", "reading": "zhè shì wǒ māma", "ja": "こちらは私の母です。", "tokens": ["这", "是", "我", "妈妈"] },
+        { "text": "我爸爸很忙。", "reading": "wǒ bàba hěn máng", "ja": "私の父は忙しいです。", "tokens": ["我", "爸爸", "很", "忙"] },
+        { "text": "我有一个哥哥。", "reading": "wǒ yǒu yí ge gēge", "ja": "私には兄が1人います。", "tokens": ["我", "有", "一", "个", "哥哥"] },
+        { "text": "他是我的朋友。", "reading": "tā shì wǒ de péngyou", "ja": "彼は私の友だちです。", "tokens": ["他", "是", "我", "的", "朋友"] }
+      ] }
+    ] },
+    { "id": "l2", "lessons": [
+      { "id": "zh-l2-01", "title": "かいもの", "items": [
+        { "text": "钱", "reading": "qián", "ja": "お金" },
+        { "text": "商店", "reading": "shāngdiàn", "ja": "店" },
+        { "text": "便宜", "reading": "piányi", "ja": "安い" },
+        { "text": "贵", "reading": "guì", "ja": "（値段が）高い" },
+        { "text": "太贵了。", "reading": "tài guì le", "ja": "高すぎます。", "tokens": ["太", "贵", "了"] },
+        { "text": "这个多少钱？", "reading": "zhège duōshao qián", "ja": "これはいくらですか？", "tokens": ["这个", "多少", "钱"] },
+        { "text": "我想买这个。", "reading": "wǒ xiǎng mǎi zhège", "ja": "これを買いたいです。", "tokens": ["我", "想", "买", "这个"] },
+        { "text": "有便宜的吗？", "reading": "yǒu piányi de ma", "ja": "安いのはありますか？", "tokens": ["有", "便宜", "的", "吗"] }
+      ] },
+      { "id": "zh-l2-02", "title": "カフェとレストラン", "items": [
+        { "text": "咖啡", "reading": "kāfēi", "ja": "コーヒー" },
+        { "text": "菜单", "reading": "càidān", "ja": "メニュー" },
+        { "text": "好吃", "reading": "hǎochī", "ja": "おいしい" },
+        { "text": "服务员", "reading": "fúwùyuán", "ja": "店員" },
+        { "text": "我不吃肉。", "reading": "wǒ bù chī ròu", "ja": "私は肉を食べません。", "tokens": ["我", "不", "吃", "肉"] },
+        { "text": "请给我菜单。", "reading": "qǐng gěi wǒ càidān", "ja": "メニューをください。", "tokens": ["请", "给", "我", "菜单"] },
+        { "text": "这个菜很好吃。", "reading": "zhège cài hěn hǎochī", "ja": "この料理はおいしいです。", "tokens": ["这个", "菜", "很", "好吃"] },
+        { "text": "我要一杯咖啡。", "reading": "wǒ yào yì bēi kāfēi", "ja": "コーヒーを1杯ください。", "tokens": ["我", "要", "一", "杯", "咖啡"] }
+      ] },
+      { "id": "zh-l2-03", "title": "みちと ばしょ", "items": [
+        { "text": "车站", "reading": "chēzhàn", "ja": "駅" },
+        { "text": "银行", "reading": "yínháng", "ja": "銀行" },
+        { "text": "左边", "reading": "zuǒbian", "ja": "左" },
+        { "text": "附近", "reading": "fùjìn", "ja": "近く" },
+        { "text": "车站在哪儿？", "reading": "chēzhàn zài nǎr", "ja": "駅はどこですか？", "tokens": ["车站", "在", "哪儿"] },
+        { "text": "银行在左边。", "reading": "yínháng zài zuǒbian", "ja": "銀行は左にあります。", "tokens": ["银行", "在", "左边"] },
+        { "text": "请往右走。", "reading": "qǐng wǎng yòu zǒu", "ja": "右に進んでください。", "tokens": ["请", "往", "右", "走"] },
+        { "text": "附近有洗手间吗？", "reading": "fùjìn yǒu xǐshǒujiān ma", "ja": "近くにトイレはありますか？", "tokens": ["附近", "有", "洗手间", "吗"] }
+      ] },
+      { "id": "zh-l2-04", "title": "いちにちの すごしかた", "items": [
+        { "text": "早上", "reading": "zǎoshang", "ja": "朝" },
+        { "text": "晚上", "reading": "wǎnshang", "ja": "夜" },
+        { "text": "起床", "reading": "qǐchuáng", "ja": "起きる" },
+        { "text": "睡觉", "reading": "shuìjiào", "ja": "寝る" },
+        { "text": "现在几点？", "reading": "xiànzài jǐ diǎn", "ja": "今、何時ですか？", "tokens": ["现在", "几", "点"] },
+        { "text": "我不想起床。", "reading": "wǒ bù xiǎng qǐchuáng", "ja": "私は起きたくありません。", "tokens": ["我", "不", "想", "起床"] },
+        { "text": "你几点睡觉？", "reading": "nǐ jǐ diǎn shuìjiào", "ja": "あなたは何時に寝ますか？", "tokens": ["你", "几", "点", "睡觉"] },
+        { "text": "我坐地铁上班。", "reading": "wǒ zuò dìtiě shàngbān", "ja": "私は地下鉄で出勤します。", "tokens": ["我", "坐", "地铁", "上班"] }
+      ] },
+      { "id": "zh-l2-05", "title": "すきなこと", "items": [
+        { "text": "音乐", "reading": "yīnyuè", "ja": "音楽" },
+        { "text": "电影", "reading": "diànyǐng", "ja": "映画" },
+        { "text": "运动", "reading": "yùndòng", "ja": "スポーツ" },
+        { "text": "唱歌", "reading": "chànggē", "ja": "歌を歌う" },
+        { "text": "我想看电影。", "reading": "wǒ xiǎng kàn diànyǐng", "ja": "私は映画を見たいです。", "tokens": ["我", "想", "看", "电影"] },
+        { "text": "我喜欢听音乐。", "reading": "wǒ xǐhuan tīng yīnyuè", "ja": "私は音楽を聞くのが好きです。", "tokens": ["我", "喜欢", "听", "音乐"] },
+        { "text": "我不会唱歌。", "reading": "wǒ bú huì chànggē", "ja": "私は歌を歌えません。", "tokens": ["我", "不", "会", "唱歌"] },
+        { "text": "你喜欢什么运动？", "reading": "nǐ xǐhuan shénme yùndòng", "ja": "どんなスポーツが好きですか？", "tokens": ["你", "喜欢", "什么", "运动"] }
+      ] }
+    ] },
+    { "id": "l3", "lessons": [
+      { "id": "zh-l3-01", "title": "りょこうと のりもの", "items": [
+        { "text": "飞机", "reading": "fēijī", "ja": "飛行機" },
+        { "text": "火车", "reading": "huǒchē", "ja": "列車" },
+        { "text": "机场", "reading": "jīchǎng", "ja": "空港" },
+        { "text": "护照", "reading": "hùzhào", "ja": "パスポート" },
+        { "text": "请问，怎么去机场？", "reading": "qǐngwèn zěnme qù jīchǎng", "ja": "すみません、空港へはどう行きますか？", "tokens": ["请问", "怎么", "去", "机场"] },
+        { "text": "我们坐火车吧。", "reading": "wǒmen zuò huǒchē ba", "ja": "列車に乗りましょう。", "tokens": ["我们", "坐", "火车", "吧"] },
+        { "text": "我要去北京旅行。", "reading": "wǒ yào qù Běijīng lǚxíng", "ja": "私は北京へ旅行に行く予定です。", "tokens": ["我", "要", "去", "北京", "旅行"] },
+        { "text": "我买了两张票。", "reading": "wǒ mǎi le liǎng zhāng piào", "ja": "私は切符を2枚買いました。", "tokens": ["我", "买", "了", "两", "张", "票"] }
+      ] },
+      { "id": "zh-l3-02", "title": "てんきと きせつ", "items": [
+        { "text": "天气", "reading": "tiānqì", "ja": "天気" },
+        { "text": "夏天", "reading": "xiàtiān", "ja": "夏" },
+        { "text": "冷", "reading": "lěng", "ja": "寒い" },
+        { "text": "下雨", "reading": "xiàyǔ", "ja": "雨が降る" },
+        { "text": "今天的天气很好。", "reading": "jīntiān de tiānqì hěn hǎo", "ja": "今日は天気がいいです。", "tokens": ["今天", "的", "天气", "很", "好"] },
+        { "text": "昨天晚上下雨了。", "reading": "zuótiān wǎnshang xiàyǔ le", "ja": "昨日の夜、雨が降りました。", "tokens": ["昨天", "晚上", "下雨", "了"] },
+        { "text": "明天会下雪吗？", "reading": "míngtiān huì xiàxuě ma", "ja": "明日は雪が降りますか？", "tokens": ["明天", "会", "下雪", "吗"] },
+        { "text": "这里的夏天很热。", "reading": "zhèlǐ de xiàtiān hěn rè", "ja": "ここの夏は暑いです。", "tokens": ["这里", "的", "夏天", "很", "热"] }
+      ] },
+      { "id": "zh-l3-03", "title": "よていと やくそく", "items": [
+        { "text": "周末", "reading": "zhōumò", "ja": "週末" },
+        { "text": "时间", "reading": "shíjiān", "ja": "時間" },
+        { "text": "见面", "reading": "jiànmiàn", "ja": "会う" },
+        { "text": "打算", "reading": "dǎsuàn", "ja": "〜するつもりだ" },
+        { "text": "我们在哪儿见面？", "reading": "wǒmen zài nǎr jiànmiàn", "ja": "どこで会いましょうか？", "tokens": ["我们", "在", "哪儿", "见面"] },
+        { "text": "我没有时间见面。", "reading": "wǒ méiyǒu shíjiān jiànmiàn", "ja": "会う時間がありません。", "tokens": ["我", "没有", "时间", "见面"] },
+        { "text": "下午三点可以吗？", "reading": "xiàwǔ sān diǎn kěyǐ ma", "ja": "午後3時でいいですか？", "tokens": ["下午", "三", "点", "可以", "吗"] },
+        { "text": "我打算去看电影。", "reading": "wǒ dǎsuàn qù kàn diànyǐng", "ja": "私は映画を見に行くつもりです。", "tokens": ["我", "打算", "去", "看", "电影"] }
+      ] },
+      { "id": "zh-l3-04", "title": "きのうのこと", "items": [
+        { "text": "昨天", "reading": "zuótiān", "ja": "昨日" },
+        { "text": "作业", "reading": "zuòyè", "ja": "宿題" },
+        { "text": "累", "reading": "lèi", "ja": "疲れている" },
+        { "text": "已经", "reading": "yǐjīng", "ja": "すでに" },
+        { "text": "我没去学校。", "reading": "wǒ méi qù xuéxiào", "ja": "私は学校に行きませんでした。", "tokens": ["我", "没", "去", "学校"] },
+        { "text": "我已经到家了。", "reading": "wǒ yǐjīng dào jiā le", "ja": "私はもう家に着きました。", "tokens": ["我", "已经", "到", "家", "了"] },
+        { "text": "我们玩得很开心。", "reading": "wǒmen wán de hěn kāixīn", "ja": "私たちはとても楽しく遊びました。", "tokens": ["我们", "玩", "得", "很", "开心"] },
+        { "text": "昨天的电影很有意思。", "reading": "zuótiān de diànyǐng hěn yǒuyìsi", "ja": "昨日の映画はおもしろかったです。", "tokens": ["昨天", "的", "电影", "很", "有意思"] }
+      ] },
+      { "id": "zh-l3-05", "title": "たいちょう", "items": [
+        { "text": "头疼", "reading": "tóuténg", "ja": "頭が痛い" },
+        { "text": "感冒", "reading": "gǎnmào", "ja": "かぜ" },
+        { "text": "药", "reading": "yào", "ja": "薬" },
+        { "text": "医院", "reading": "yīyuàn", "ja": "病院" },
+        { "text": "我有点儿不舒服。", "reading": "wǒ yǒudiǎnr bù shūfu", "ja": "少し具合が悪いです。", "tokens": ["我", "有点儿", "不", "舒服"] },
+        { "text": "我又感冒了。", "reading": "wǒ yòu gǎnmào le", "ja": "私はまたかぜをひきました。", "tokens": ["我", "又", "感冒", "了"] },
+        { "text": "你得多休息。", "reading": "nǐ děi duō xiūxi", "ja": "あなたはよく休まなければなりません。", "tokens": ["你", "得", "多", "休息"] },
+        { "text": "我得去医院。", "reading": "wǒ děi qù yīyuàn", "ja": "私は病院に行かなければなりません。", "tokens": ["我", "得", "去", "医院"] }
+      ] }
+    ] },
+    { "id": "l4", "lessons": [
+      { "id": "zh-l4-01", "title": "しごとと がっこう", "items": [
+        { "text": "公司", "reading": "gōngsī", "ja": "会社" },
+        { "text": "同事", "reading": "tóngshì", "ja": "同僚" },
+        { "text": "考试", "reading": "kǎoshì", "ja": "試験" },
+        { "text": "加班", "reading": "jiābān", "ja": "残業する" },
+        { "text": "我得准备下个星期的考试。", "reading": "wǒ děi zhǔnbèi xiàge xīngqī de kǎoshì", "ja": "来週の試験の準備をしなければなりません。", "tokens": ["我", "得", "准备", "下个", "星期", "的", "考试"] },
+        { "text": "我在一家贸易公司工作。", "reading": "wǒ zài yì jiā màoyì gōngsī gōngzuò", "ja": "私は貿易会社で働いています。", "tokens": ["我", "在", "一", "家", "贸易", "公司", "工作"] },
+        { "text": "上课的时候不能用手机。", "reading": "shàngkè de shíhou bù néng yòng shǒujī", "ja": "授業のときは携帯電話を使ってはいけません。", "tokens": ["上课", "的", "时候", "不", "能", "用", "手机"] },
+        { "text": "因为要加班，所以不能去。", "reading": "yīnwèi yào jiābān suǒyǐ bù néng qù", "ja": "残業があるので、行けません。", "tokens": ["因为", "要", "加班", "所以", "不", "能", "去"] }
+      ] },
+      { "id": "zh-l4-02", "title": "ホテルと よやく", "items": [
+        { "text": "房间", "reading": "fángjiān", "ja": "部屋" },
+        { "text": "前台", "reading": "qiántái", "ja": "フロント" },
+        { "text": "预订", "reading": "yùdìng", "ja": "予約する" },
+        { "text": "退房", "reading": "tuìfáng", "ja": "チェックアウトする" },
+        { "text": "请问，几点可以入住？", "reading": "qǐngwèn jǐ diǎn kěyǐ rùzhù", "ja": "すみません、何時にチェックインできますか？", "tokens": ["请问", "几", "点", "可以", "入住"] },
+        { "text": "我打算住两个晚上。", "reading": "wǒ dǎsuàn zhù liǎng ge wǎnshang", "ja": "2泊するつもりです。", "tokens": ["我", "打算", "住", "两", "个", "晚上"] },
+        { "text": "房间里的空调坏了。", "reading": "fángjiān li de kōngtiáo huài le", "ja": "部屋のエアコンが壊れています。", "tokens": ["房间", "里", "的", "空调", "坏", "了"] },
+        { "text": "我想预订一个双人间。", "reading": "wǒ xiǎng yùdìng yí ge shuāngrénjiān", "ja": "2人部屋を1つ予約したいです。", "tokens": ["我", "想", "预订", "一", "个", "双人间"] }
+      ] },
+      { "id": "zh-l4-03", "title": "くらべる", "items": [
+        { "text": "比", "reading": "bǐ", "ja": "〜より" },
+        { "text": "更", "reading": "gèng", "ja": "さらに" },
+        { "text": "最", "reading": "zuì", "ja": "いちばん" },
+        { "text": "一样", "reading": "yíyàng", "ja": "同じ" },
+        { "text": "今天比昨天冷一点儿。", "reading": "jīntiān bǐ zuótiān lěng yìdiǎnr", "ja": "今日は昨日より少し寒いです。", "tokens": ["今天", "比", "昨天", "冷", "一点儿"] },
+        { "text": "我的汉语没有他好。", "reading": "wǒ de Hànyǔ méiyǒu tā hǎo", "ja": "私の中国語は彼ほど上手ではありません。", "tokens": ["我", "的", "汉语", "没有", "他", "好"] },
+        { "text": "这个比那个贵十块钱。", "reading": "zhège bǐ nàge guì shí kuài qián", "ja": "これはあれより10元高いです。", "tokens": ["这个", "比", "那个", "贵", "十", "块", "钱"] },
+        { "text": "这两件衣服的颜色一样。", "reading": "zhè liǎng jiàn yīfu de yánsè yíyàng", "ja": "この2着の服は色が同じです。", "tokens": ["这", "两", "件", "衣服", "的", "颜色", "一样"] }
+      ] },
+      { "id": "zh-l4-04", "title": "たのむ・すすめる", "items": [
+        { "text": "帮忙", "reading": "bāngmáng", "ja": "手伝う" },
+        { "text": "推荐", "reading": "tuījiàn", "ja": "すすめる" },
+        { "text": "麻烦", "reading": "máfan", "ja": "面倒をかける" },
+        { "text": "最好", "reading": "zuìhǎo", "ja": "〜したほうがいい" },
+        { "text": "麻烦你再说一遍。", "reading": "máfan nǐ zài shuō yí biàn", "ja": "すみませんが、もう一度言ってください。", "tokens": ["麻烦", "你", "再", "说", "一", "遍"] },
+        { "text": "最好带一把雨伞。", "reading": "zuìhǎo dài yì bǎ yǔsǎn", "ja": "傘を1本持って行ったほうがいいです。", "tokens": ["最好", "带", "一", "把", "雨伞"] },
+        { "text": "我推荐你尝尝这个菜。", "reading": "wǒ tuījiàn nǐ chángchang zhège cài", "ja": "この料理を食べてみることをおすすめします。", "tokens": ["我", "推荐", "你", "尝尝", "这个", "菜"] },
+        { "text": "请帮我拍一张照片。", "reading": "qǐng bāng wǒ pāi yì zhāng zhàopiàn", "ja": "写真を1枚撮ってください。", "tokens": ["请", "帮", "我", "拍", "一", "张", "照片"] }
+      ] },
+      { "id": "zh-l4-05", "title": "けいけん", "items": [
+        { "text": "经验", "reading": "jīngyàn", "ja": "経験" },
+        { "text": "以前", "reading": "yǐqián", "ja": "以前" },
+        { "text": "国外", "reading": "guówài", "ja": "海外" },
+        { "text": "第一次", "reading": "dìyī cì", "ja": "初めて" },
+        { "text": "你去过中国吗？", "reading": "nǐ qù guo Zhōngguó ma", "ja": "中国に行ったことがありますか？", "tokens": ["你", "去", "过", "中国", "吗"] },
+        { "text": "我从来没坐过船。", "reading": "wǒ cónglái méi zuò guo chuán", "ja": "私は船に乗ったことが一度もありません。", "tokens": ["我", "从来", "没", "坐", "过", "船"] },
+        { "text": "这是我第一次来这里。", "reading": "zhè shì wǒ dìyī cì lái zhèlǐ", "ja": "ここに来るのはこれが初めてです。", "tokens": ["这", "是", "我", "第一", "次", "来", "这里"] },
+        { "text": "我在上海住过三年。", "reading": "wǒ zài Shànghǎi zhù guo sān nián", "ja": "私は上海に3年住んだことがあります。", "tokens": ["我", "在", "上海", "住", "过", "三", "年"] }
+      ] }
+    ] },
+    { "id": "l5", "lessons": [
+      { "id": "zh-l5-01", "title": "いけんを いう", "items": [
+        { "text": "觉得", "reading": "juéde", "ja": "〜と思う" },
+        { "text": "同意", "reading": "tóngyì", "ja": "賛成する" },
+        { "text": "意见", "reading": "yìjiàn", "ja": "意見" },
+        { "text": "重要", "reading": "zhòngyào", "ja": "重要だ" },
+        { "text": "我觉得这个主意不错。", "reading": "wǒ juéde zhège zhǔyi búcuò", "ja": "私はこのアイデアはいいと思います。", "tokens": ["我", "觉得", "这个", "主意", "不错"] },
+        { "text": "我不太同意你的看法。", "reading": "wǒ bú tài tóngyì nǐ de kànfǎ", "ja": "私はあなたの見方にあまり賛成しません。", "tokens": ["我", "不", "太", "同意", "你", "的", "看法"] },
+        { "text": "我认为健康比钱更重要。", "reading": "wǒ rènwéi jiànkāng bǐ qián gèng zhòngyào", "ja": "私は健康はお金よりも重要だと思います。", "tokens": ["我", "认为", "健康", "比", "钱", "更", "重要"] },
+        { "text": "我想听听你的意见。", "reading": "wǒ xiǎng tīngting nǐ de yìjiàn", "ja": "あなたの意見を聞いてみたいです。", "tokens": ["我", "想", "听听", "你", "的", "意见"] }
+      ] },
+      { "id": "zh-l5-02", "title": "りゆうと じょうけん", "items": [
+        { "text": "如果", "reading": "rúguǒ", "ja": "もし" },
+        { "text": "因为", "reading": "yīnwèi", "ja": "なぜなら" },
+        { "text": "所以", "reading": "suǒyǐ", "ja": "だから" },
+        { "text": "原因", "reading": "yuányīn", "ja": "原因" },
+        { "text": "你知道迟到的原因吗？", "reading": "nǐ zhīdào chídào de yuányīn ma", "ja": "遅刻の原因を知っていますか？", "tokens": ["你", "知道", "迟到", "的", "原因", "吗"] },
+        { "text": "因为堵车，所以迟到了。", "reading": "yīnwèi dǔchē suǒyǐ chídào le", "ja": "道が混んでいたので、遅刻しました。", "tokens": ["因为", "堵车", "所以", "迟到", "了"] },
+        { "text": "如果下雨，就不去了。", "reading": "rúguǒ xiàyǔ jiù bú qù le", "ja": "もし雨が降ったら、行きません。", "tokens": ["如果", "下雨", "就", "不", "去", "了"] },
+        { "text": "有时间的话，就给我打电话。", "reading": "yǒu shíjiān dehuà jiù gěi wǒ dǎdiànhuà", "ja": "時間があれば、私に電話してください。", "tokens": ["有", "时间", "的话", "就", "给", "我", "打电话"] }
+      ] },
+      { "id": "zh-l5-03", "title": "こまったとき", "items": [
+        { "text": "丢", "reading": "diū", "ja": "なくす" },
+        { "text": "迷路", "reading": "mílù", "ja": "道に迷う" },
+        { "text": "帮助", "reading": "bāngzhù", "ja": "助ける" },
+        { "text": "警察", "reading": "jǐngchá", "ja": "警察" },
+        { "text": "我的钱包不见了。", "reading": "wǒ de qiánbāo bújiàn le", "ja": "私の財布がなくなりました。", "tokens": ["我", "的", "钱包", "不见", "了"] },
+        { "text": "我不知道该怎么办。", "reading": "wǒ bù zhīdào gāi zěnme bàn", "ja": "どうすればいいかわかりません。", "tokens": ["我", "不", "知道", "该", "怎么", "办"] },
+        { "text": "您能告诉我怎么走吗？", "reading": "nín néng gàosu wǒ zěnme zǒu ma", "ja": "どう行けばいいか教えていただけますか？", "tokens": ["您", "能", "告诉", "我", "怎么", "走", "吗"] },
+        { "text": "如果找不到，就问问警察吧。", "reading": "rúguǒ zhǎobudào jiù wènwen jǐngchá ba", "ja": "もし見つからなければ、警察に聞いてみましょう。", "tokens": ["如果", "找不到", "就", "问问", "警察", "吧"] }
+      ] },
+      { "id": "zh-l5-04", "title": "きもちを つたえる", "items": [
+        { "text": "高兴", "reading": "gāoxìng", "ja": "うれしい" },
+        { "text": "担心", "reading": "dānxīn", "ja": "心配する" },
+        { "text": "紧张", "reading": "jǐnzhāng", "ja": "緊張する" },
+        { "text": "感动", "reading": "gǎndòng", "ja": "感動する" },
+        { "text": "谢谢你一直支持我。", "reading": "xièxie nǐ yìzhí zhīchí wǒ", "ja": "ずっと支えてくれてありがとうございます。", "tokens": ["谢谢", "你", "一直", "支持", "我"] },
+        { "text": "这个消息让我很高兴。", "reading": "zhège xiāoxi ràng wǒ hěn gāoxìng", "ja": "この知らせを聞いて、私はとてもうれしいです。", "tokens": ["这个", "消息", "让", "我", "很", "高兴"] },
+        { "text": "一切都会好的。", "reading": "yíqiè dōu huì hǎo de", "ja": "すべてうまくいきます。", "tokens": ["一切", "都", "会", "好", "的"] },
+        { "text": "明天的面试让我有点儿紧张。", "reading": "míngtiān de miànshì ràng wǒ yǒudiǎnr jǐnzhāng", "ja": "明日の面接のことで、少し緊張しています。", "tokens": ["明天", "的", "面试", "让", "我", "有点儿", "紧张"] }
+      ] },
+      { "id": "zh-l5-05", "title": "これからの けいかく", "items": [
+        { "text": "将来", "reading": "jiānglái", "ja": "将来" },
+        { "text": "计划", "reading": "jìhuà", "ja": "計画" },
+        { "text": "希望", "reading": "xīwàng", "ja": "希望する" },
+        { "text": "留学", "reading": "liúxué", "ja": "留学する" },
+        { "text": "这是我将来的计划。", "reading": "zhè shì wǒ jiānglái de jìhuà", "ja": "これが私の将来の計画です。", "tokens": ["这", "是", "我", "将来", "的", "计划"] },
+        { "text": "我打算存钱买一辆车。", "reading": "wǒ dǎsuàn cúnqián mǎi yí liàng chē", "ja": "お金をためて車を1台買うつもりです。", "tokens": ["我", "打算", "存钱", "买", "一", "辆", "车"] },
+        { "text": "我希望能找到一个好工作。", "reading": "wǒ xīwàng néng zhǎodào yí ge hǎo gōngzuò", "ja": "いい仕事が見つかるといいと思います。", "tokens": ["我", "希望", "能", "找到", "一", "个", "好", "工作"] },
+        { "text": "我想去中国留学一年。", "reading": "wǒ xiǎng qù Zhōngguó liúxué yì nián", "ja": "私は中国へ1年留学したいです。", "tokens": ["我", "想", "去", "中国", "留学", "一", "年"] }
+      ] }
+    ] }
+  ]
+}
