@@ -1,6 +1,6 @@
 // 画面の切り替えと表示、マスコットの出し分け。
 import { LANGS, LEVELS, getLang } from './langs.js';
-import { buildSession, isOrderCorrect } from './quiz.js';
+import { SESSION_LENGTH, buildSession, blankParts, isOrderCorrect } from './quiz.js';
 import { load, save, latest, completeLesson, currentStreak, localDate, reset } from './store.js';
 import { initVoices, hasVoice, speak, stop } from './speech.js';
 
@@ -9,7 +9,7 @@ const PUKU_EXT = 'webp';
 const MOODS = ['normal', 'happy', 'oops', 'sleep', 'blink'];
 const BLINK_MS = 120;
 const LESSONS_PER_LANG = LEVELS.length * 5;
-const GOOD_SCORE = 8;
+const GOOD_SCORE = 10; // 12問中。これ以上なら「よくできたね」
 const APP_NAME = 'ことぷく';
 
 const app = document.getElementById('app');
@@ -54,15 +54,24 @@ const phrases = (text) => text.split(/(?<=[、。！？])/).map((t) => h('span',
 // 文節で折ると1〜3文字だけの行ができるとき（長い文節が行に入らないとき）は、
 // その要素だけ字を少し小さくし、それでもだめなら、ふつうの折り方に戻す
 function tidyBreaks(root) {
-  for (const el of root.querySelectorAll('.opt > span:first-child, .word--ja strong, .bubble, .foot__msg, .w__ja')) {
+  for (const el of root.querySelectorAll('.opt > span:first-child:not(.opt__main), .word--ja strong, .bubble, .foot__msg, .w__ja, .blank__ja')) {
     el.style.wordBreak = el.style.fontSize = '';
     const base = parseFloat(getComputedStyle(el).fontSize);
     const range = document.createRange();
     range.selectNodeContents(el);
     const hasShortLine = () => {
-      const lines = [...range.getClientRects()];
+      // 四角は文字のかたまりごとに返るので、行にまとめてから幅を見る。
+      // 数字や外国語など字の大きさがちがう文字は上端がずれるので、「縦の中心が行の中にあるか」で同じ行とみなす
+      const lines = [];
+      for (const r of range.getClientRects()) {
+        if (!r.width) continue;
+        const middle = (r.top + r.bottom) / 2;
+        const line = lines.find((l) => middle > l.top && middle < l.bottom);
+        if (line) Object.assign(line, { left: Math.min(line.left, r.left), right: Math.max(line.right, r.right) });
+        else lines.push({ top: r.top, bottom: r.bottom, left: r.left, right: r.right });
+      }
       const size = parseFloat(getComputedStyle(el).fontSize);
-      return lines.length > 1 && lines.some((line) => line.width < size * 3.1);
+      return lines.length > 1 && lines.some((l) => l.right - l.left < size * 3.1);
     };
     for (const scale of [0.9, 0.8]) {
       if (!hasShortLine()) break;
@@ -76,6 +85,24 @@ function tidyBreaks(root) {
 }
 const num = (n) => h('span', { class: 'num' }, n.toLocaleString('ja-JP'));
 const foreign = (tag, lang, text, cls) => h(tag, { lang: lang.htmlLang, class: cls }, text);
+// 文の中身。中国語は語の切れ目に空白がないので、札（tokens）ごとに「折らないかたまり」にする（語の途中で改行させない）。
+// gapAt 番目の札は、文字の代わりに gap（空欄の枠）を置く。札のあとの句読点は、その札のかたまりに入れる
+function sentence(item, lang, gapAt = -1, gap = null) {
+  const starts = [];
+  let from = 0;
+  for (const token of lang.joiner ? [] : item.tokens ?? []) {
+    const at = item.text.indexOf(token, from);
+    if (at < 0) return [item.text];
+    starts.push(at);
+    from = at + token.length;
+  }
+  if (!starts.length) return [item.text];
+  return item.tokens.map((token, i) => {
+    const from = i === 0 ? 0 : starts[i];
+    const to = starts[i + 1] ?? item.text.length;
+    return h('span', { class: 'nowrap' }, i === gapAt ? [item.text.slice(from, starts[i]), gap, item.text.slice(starts[i] + token.length, to)] : item.text.slice(from, to));
+  });
+}
 // 読み方（ピンイン・ローマ字）。ない言語では何も出さない
 const reading = (item, lang) => item.reading && h('span', { class: 'reading', lang: `${lang.id}-Latn` }, item.reading);
 
@@ -246,7 +273,7 @@ function showLessons(lang, data) {
           h('span', { class: 'lesson__body' },
             h('span', { class: 'lesson__title head' }, lesson.title),
             h('span', { class: 'lesson__state' }, done
-              ? ['完了・最高 ', num(done.best), ' / 10']
+              ? ['完了・最高 ', num(done.best), ` / ${SESSION_LENGTH}`]
               : 'まだ'))));
       }))))));
 }
@@ -266,7 +293,7 @@ function showWords(lang, data, level, lesson) {
         h('p', { class: 'bubble' }, 'まずは言葉をながめてみよう。'))),
     h('ul', { class: 'words' }, lesson.items.map((item) => h('li', {},
       h('div', { class: 'w' },
-        foreign('span', lang, item.text, 'w__text'),
+        foreign('span', lang, sentence(item, lang), 'w__text'),
         reading(item, lang),
         h('span', { class: 'w__ja' }, item.ja)),
       voice && playButton(item, lang, true)))),
@@ -280,12 +307,17 @@ const PROMPTS = {
   choice: '意味を選んでね',
   listen: '聞いて、意味を選んでね',
   order: '並べて文を作ってね',
+  reverse: '{lang}で言うと、どれかな',
+  hear: '聞こえた言葉を選んでね',
+  blank: '空いているところに入る言葉を選んでね',
 };
 
 function startQuiz(lang, data, level, lesson) {
   inQuiz = true;
   const voice = hasVoice(lang.id);
-  const session = buildSession(lesson, level.lessons.flatMap((l) => l.items), { hasVoice: voice });
+  const levelItems = level.lessons.flatMap((l) => l.items);
+  const byText = new Map(levelItems.map((it) => [it.text, it])); // 外国語の選択肢から読み方を引く
+  const session = buildSession(lesson, levelItems, { hasVoice: voice });
   let queue = session;
   let index = 0;
   let correct = 0; // 初回で正解した数
@@ -326,7 +358,7 @@ function startQuiz(lang, data, level, lesson) {
     bar.setAttribute('aria-valuetext', retry ? 'もう一度' : `${session.length}問中 ${at}問目`);
     fill.style.width = `${(at / session.length) * 100}%`;
     count.replaceChildren(retry ? 'もう一度' : h('span', { class: 'num' }, `${index + 1} / ${session.length}`));
-    say.replaceChildren(...phrases(PROMPTS[q.type]));
+    say.replaceChildren(...phrases(PROMPTS[q.type].replace('{lang}', lang.name)));
     foot.className = 'foot';
     foot.replaceChildren();
 
@@ -348,42 +380,92 @@ function startQuiz(lang, data, level, lesson) {
     window.scrollTo(0, 0); // 前の問題で下に送っていても、× と進み具合の棒が見える所へ戻す
   }
 
+  // 選ぶ問題（意味を選ぶ・聞いて意味・逆向き・聞いて文字・穴埋め）。
+  // 答える前は、答えになる文字（聞いて文字の原文と読み方、穴埋めの語）を DOM に置かない
   function choiceQuestion(q, done) {
-    const { item } = q;
+    const { item, type } = q;
+    const hear = type === 'hear';
+    const foreignChoices = type === 'reverse' || hear || type === 'blank';
     let card;
     let afterAnswer = () => {};
-    if (q.type === 'listen') {
-      const text = foreign('strong', lang, item.text);
+    if (type === 'listen' || hear) {
+      // 音が出ないときに出す文字：聞いて意味は原文、聞いて文字は日本語訳（原文は答えなので出さない）
       const note = h('p', { class: 'listen__note', hidden: true });
-      const read = reading(item, lang);
-      if (read) read.hidden = true;
-      const textButton = h('button', { class: 'link', type: 'button', onclick: () => reveal(false) }, '音が出ないときは、文字を見る');
-      text.hidden = true;
-      const reveal = (auto) => {
-        text.hidden = false;
+      const textButton = h('button', { class: 'link', type: 'button', onclick: () => reveal('button') },
+        hear ? '音が出ないときは、日本語を見る' : '音が出ないときは、文字を見る');
+      let shown;
+      // by：'button'＝ボタンで出した（ボタンが消えるので、出した文字にフォーカスを移す）、
+      //     'error'＝再生の失敗で自動で出した（フォーカスは動かさず、aria-live で知らせる）、'answer'＝答えたあと
+      const reveal = (by) => {
+        if (!shown) {
+          shown = hear ? h('strong', { class: 'listen__ja' }, item.ja) : foreign('strong', lang, sentence(item, lang));
+          shown.tabIndex = -1;
+          note.before(shown);
+        }
         textButton.hidden = true;
-        if (auto) {
-          note.textContent = '音が出なかったので、文字を出しました。';
+        if (by === 'button') shown.focus();
+        if (by === 'error' && note.hidden) {
+          note.textContent = hear ? '音が出なかったので、日本語を出しました。' : '音が出なかったので、文字を出しました。';
           note.hidden = false;
+          live.replaceChildren(note.textContent, ' ', hear ? item.ja : foreign('span', lang, item.text));
         }
       };
-      // 答えたあとは、原文と読み方をこの札に出す（答え合わせの枠には重ねて出さない）
+      // 答えたあと：聞いて意味は原文と読み方をこの札に、聞いて文字は訳をこの札に・読み方を選択肢に出す
       afterAnswer = () => {
-        reveal(false);
-        if (read) read.hidden = false;
+        reveal('answer');
+        if (!hear) return note.before(...[reading(item, lang)].filter(Boolean));
+        // 読み方は、先に取っておいた1行（空の枠）に入れる。答えた瞬間に画面がずれないように
+        for (const button of buttons) {
+          const read = button.querySelector('.reading');
+          if (read) read.textContent = byText.get(button.dataset.choice)?.reading ?? '';
+        }
       };
       const listenButton = (label, slow) => h('button', {
         class: `btn${slow ? ' btn--sub' : ''}`, type: 'button',
-        onclick: () => speak(item.text, lang.id, { slow, onError: () => reveal(true) }),
+        onclick: () => speak(item.text, lang.id, { slow, onError: () => reveal('error') }),
       }, !slow && icon('play'), label);
       card = h('div', { class: 'word' }, h('div', { class: 'listen' },
-        listenButton('音を聞く', false), listenButton('ゆっくり', true), text, read, note, textButton));
+        listenButton('音を聞く', false), listenButton('ゆっくり', true), note, textButton));
+    } else if (type === 'blank') {
+      // 空欄のある文と訳。読み上げると答えになるので、答える前は音声ボタンを出さない
+      const parts = blankParts(item);
+      const blankBox = (cls) => h('span', { class: cls }, h('span', { class: 'sr-only', lang: 'ja' }, '空欄'));
+      // 空欄のすぐ後ろの句読点（「.」「？」、フランス語の「 ?」）は、空欄と同じ行に置く。
+      // 句読点が空白なしで続くとき（フランス語の「 ?」以外）は、枠と句読点の間をあけない
+      const [, mark = '', rest] = parts.after.match(/^(\s?[^\s\p{L}\p{N}]+)?(.*)$/su);
+      const gap = blankBox(`gap${/^\S/.test(parts.after) || !lang.joiner ? ' gap--tight' : ''}`);
+      // 読み方も、空欄の所は小さな枠にする（前の語と同じ行に置く）
+      const at = item.blank.index;
+      const words = item.reading?.split(/\s+/) ?? [];
+      const read = item.reading && h('span', { class: 'reading', lang: `${lang.id}-Latn` },
+        words.flatMap((w, i) => {
+          if (i === at) return at === 0 ? [blankBox('gap gap--s'), ' '] : [];
+          return i === at - 1 ? [h('span', { class: 'nowrap' }, w, ' ', blankBox('gap gap--s')), ' '] : [w, ' '];
+        }));
+      card = h('div', { class: 'word word--blank' }, h('div', {},
+        foreign('strong', lang, lang.joiner ? [parts.before, h('span', { class: 'nowrap' }, gap, mark), rest] : sentence(item, lang, at, gap)),
+        read,
+        h('span', { class: 'blank__ja' }, item.ja)));
+      afterAnswer = () => {
+        gap.replaceChildren(parts.word);
+        gap.classList.add('gap--filled');
+        if (read) read.textContent = item.reading;
+      };
+    } else if (type === 'reverse') {
+      card = h('div', { class: 'word word--ja' }, h('div', {}, h('strong', {}, item.ja)));
     } else {
       card = h('div', { class: 'word' },
         voice && playButton(item, lang, false, false),
-        h('div', {}, foreign('strong', lang, item.text), reading(item, lang)));
+        h('div', {}, foreign('strong', lang, sentence(item, lang)), reading(item, lang)));
     }
 
+    // 外国語の選択肢：lang は中の文字にだけ付ける（「正解」「あなたの答え」が外国語として読まれないように）。
+    // 読み方は、逆向きでは最初から全部の選択肢に出す。聞いて文字では、空の1行だけ置いておき、答えたあとに入れる
+    const label = (choice) => (foreignChoices
+      ? h('span', { class: 'opt__main' }, foreign('span', lang, choice, 'opt__word'),
+        type === 'reverse' && reading(byText.get(choice) ?? {}, lang),
+        hear && lang.reading && h('span', { class: 'reading', lang: `${lang.id}-Latn` }))
+      : h('span', {}, choice));
     const buttons = q.choices.map((choice) => h('button', {
       class: 'opt', type: 'button',
       onclick: (e) => {
@@ -403,7 +485,7 @@ function startQuiz(lang, data, level, lesson) {
         done(choice === q.answer, buttons.filter((b) => b.classList.contains('is-correct') || b === chosen));
       },
       'data-choice': choice,
-    }, h('span', {}, choice)));
+    }, label(choice)));
     body.replaceChildren(card, h('div', { class: 'opts' }, buttons));
   }
 
@@ -460,9 +542,11 @@ function startQuiz(lang, data, level, lesson) {
     say.replaceChildren(...phrases(isCorrect ? 'やったね！' : (retry ? 'だいじょうぶ、次があるよ。' : 'だいじょうぶ、あとでもう一度出るよ。')));
     // 選ぶ・聞く問題の原文と訳は、上の問題の札と選択肢に出ている。並べ替えで間違えたときだけ、正しい文をここに出す
     const showAnswer = q.type === 'order' && !isCorrect;
+    // 訳を選ぶ形は「正解は「訳」」、外国語を選ぶ形と穴埋めは「正解は「外国語」」
+    const answer = q.answer === item.ja ? item.ja.replace(/。$/, '') : foreign('span', lang, q.answer); // 「…ました。」だよ。 と句点が重ならないように
     const message = isCorrect
       ? (retry ? ['今度はできたね。'] : ['ぷくもうれしい。', h('span', { class: 'num' }, '+10'), ' ポイント'])
-      : [showAnswer ? '正解はこれだよ。' : `正解は「${item.ja}」`];
+      : showAnswer ? ['正解はこれだよ。'] : ['正解は「', answer, '」だよ。'];
     const next = h('button', { class: 'btn', type: 'button', onclick: goNext }, '次へ');
     foot.className = `foot ${isCorrect ? 'foot--ok' : 'foot--ng'}`;
     foot.replaceChildren(...[
@@ -471,7 +555,7 @@ function startQuiz(lang, data, level, lesson) {
           h('h2', {}, isCorrect ? '正解！' : 'おしい！'),
           h('p', { class: 'foot__msg' }, message)),
         voice && playButton(item, lang, true)),
-      showAnswer && h('div', { class: 'ans' }, foreign('strong', lang, item.text), reading(item, lang)),
+      showAnswer && h('div', { class: 'ans' }, foreign('strong', lang, sentence(item, lang)), reading(item, lang)),
       next].filter(Boolean));
     live.replaceChildren(isCorrect ? '正解！ ' : 'おしい。正解は ', foreign('span', lang, item.text), `、${item.ja}`);
     tidyBreaks(app);

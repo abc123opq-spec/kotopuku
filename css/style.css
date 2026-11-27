@@ -250,7 +250,7 @@ main { max-width: 592px; margin: 0 auto; padding: 16px 16px 40px; }
 .words .w { flex: 1; min-width: 0; }
 .w__text { display: block; font-size: 19px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
 /* 簡体字とハングルの書体は 500 と 700 を読み込んでいる（英伊仏の Figtree は 600） */
-:is(.w__text, .word strong, .ans strong):is(:lang(zh-Hans), :lang(ko)) { font-weight: 700; }
+:is(.w__text, .word strong, .ans strong, .opt__word):is(:lang(zh-Hans), :lang(ko)) { font-weight: 700; }
 /* 読み方：声調記号（ā ǐ ǒ ǔ ǚ など）を全部持つ Noto Sans で出す。Figtree には一部がなく、書体が混ざる */
 .reading { display: block; font-family: "Noto Sans", "Segoe UI", var(--font-body); font-weight: 500; font-size: 14px; color: var(--muted); line-height: 1.5; }
 .w__ja { display: block; font-size: 15px; }
@@ -277,6 +277,24 @@ main { max-width: 592px; margin: 0 auto; padding: 16px 16px 40px; }
 .listen .reading { margin-top: -8px; }
 .listen .link { justify-self: start; }
 .listen__note { font-size: 14px; color: var(--muted); }
+.listen .listen__ja { font-size: 21px; font-weight: 700; }
+/* 出てくる文字は、入れ替わりに消える「…を見る」ボタンと同じ高さを取る（答えた瞬間に下がずれないように） */
+.listen strong { min-height: var(--tap); align-content: center; }
+.listen strong:focus { outline: none; } /* 「文字を見る」で出したあとに移すだけのフォーカス */
+
+/* 穴埋め：空欄の枠は幅を固定する（語の長さが手がかりにならないように） */
+.word--blank strong { font-size: 23px; line-height: 1.7; }
+.gap {
+  display: inline-block; min-width: 3.4em; height: 1.3em; margin: 0 .2em; vertical-align: -0.25em;
+  border-radius: 8px; background: var(--primary-soft); box-shadow: inset 0 -3px 0 var(--primary);
+}
+.gap--tight { margin-right: 0; }
+.gap--filled { min-width: 0; height: auto; padding: 0 .35em; vertical-align: baseline; line-height: 1.3; }
+.gap--filled:lang(zh-Hans) { margin: 0 .08em; }
+/* 読み方の中の空欄（小さめ） */
+.gap--s { min-width: 2.4em; height: 1.05em; margin: 0 .1em; vertical-align: -0.18em; border-radius: 5px; box-shadow: inset 0 -2px 0 var(--primary); }
+.nowrap { white-space: nowrap; }
+.blank__ja { display: block; margin-top: 8px; font-size: 16px; line-height: 1.6; }
 
 .opts { display: grid; gap: 10px; }
 .opt {
@@ -284,6 +302,11 @@ main { max-width: 592px; margin: 0 auto; padding: 16px 16px 40px; }
   min-height: 56px; padding: 12px 18px; border-radius: var(--r-m);
   background: var(--surface); font-size: 17px; line-height: 1.5; transition: transform 80ms ease-out;
 }
+/* 外国語の選択肢：語と、その下の小さな読み方 */
+.opt__main { display: grid; min-width: 0; }
+.opt__word { font-size: 19px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.opt .reading { font-size: 13px; min-height: 1.5em; } /* 聞いて文字では、答える前は空のまま高さだけ取る */
+.opt.is-correct .reading, .opt.is-wrong .reading { color: inherit; }
 .opt__tag { flex: none; display: flex; align-items: center; gap: 4px; margin-left: auto; font-size: 13px; font-weight: 700; }
 .opt.is-correct { background: var(--ok-soft); color: var(--ok); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ok); }
 .opt.is-wrong { background: var(--ng-soft); color: var(--ng); box-shadow: inset 0 0 0 2px var(--ng); animation: shake .4s ease-in-out; }

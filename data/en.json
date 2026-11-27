@@ -8,9 +8,9 @@
         { "text": "Good night", "ja": "おやすみなさい" },
         { "text": "Thank you", "ja": "ありがとうございます" },
         { "text": "Goodbye", "ja": "さようなら" },
-        { "text": "How are you?", "ja": "お元気ですか？", "tokens": ["how", "are", "you"] },
+        { "text": "How are you?", "ja": "お元気ですか？", "tokens": ["how", "are", "you"], "blank": { "index": 1, "wrong": ["is", "am", "be"] } },
         { "text": "I am fine.", "ja": "私は元気です。", "tokens": ["I", "am", "fine"] },
-        { "text": "See you tomorrow.", "ja": "また明日会いましょう。", "tokens": ["see", "you", "tomorrow"] }
+        { "text": "See you tomorrow.", "ja": "また明日会いましょう。", "tokens": ["see", "you", "tomorrow"], "blank": { "index": 2, "wrong": ["today", "yesterday", "morning"] } }
       ] },
       { "id": "en-l1-02", "title": "自己紹介", "items": [
         { "text": "name", "ja": "名前" },
@@ -18,9 +18,9 @@
         { "text": "teacher", "ja": "先生" },
         { "text": "Japan", "ja": "日本" },
         { "text": "Call me Ken.", "ja": "ケンと呼んでください。", "tokens": ["call", "me", "Ken"] },
-        { "text": "I am a student.", "ja": "私は学生です。", "tokens": ["I", "am", "a", "student"] },
+        { "text": "I am a student.", "ja": "私は学生です。", "tokens": ["I", "am", "a", "student"], "blank": { "index": 3, "wrong": ["teacher", "friend", "father"] } },
         { "text": "I am from Japan.", "ja": "私は日本出身です。", "tokens": ["I", "am", "from", "Japan"] },
-        { "text": "I live in Tokyo.", "ja": "私は東京に住んでいます。", "tokens": ["I", "live", "in", "Tokyo"] }
+        { "text": "I live in Tokyo.", "ja": "私は東京に住んでいます。", "tokens": ["I", "live", "in", "Tokyo"], "blank": { "index": 2, "wrong": ["on", "at", "to"] } }
       ] },
       { "id": "en-l1-03", "title": "数", "items": [
         { "text": "two", "ja": "2" },
@@ -28,28 +28,28 @@
         { "text": "ten", "ja": "10" },
         { "text": "twenty", "ja": "20" },
         { "text": "I am twenty.", "ja": "私は20歳です。", "tokens": ["I", "am", "twenty"] },
-        { "text": "I have two cats.", "ja": "猫を2匹飼っています。", "tokens": ["I", "have", "two", "cats"] },
+        { "text": "I have two cats.", "ja": "猫を2匹飼っています。", "tokens": ["I", "have", "two", "cats"], "blank": { "index": 3, "wrong": ["dogs", "birds", "apples"] } },
         { "text": "I see three birds.", "ja": "鳥が3羽見えます。", "tokens": ["I", "see", "three", "birds"] },
-        { "text": "It is ten dollars.", "ja": "10ドルです。", "tokens": ["it", "is", "ten", "dollars"] }
+        { "text": "It is ten dollars.", "ja": "10ドルです。", "tokens": ["it", "is", "ten", "dollars"], "blank": { "index": 1, "wrong": ["am", "are", "be"] } }
       ] },
       { "id": "en-l1-04", "title": "食べ物・飲み物", "items": [
         { "text": "apple", "ja": "りんご" },
         { "text": "rice", "ja": "ごはん" },
         { "text": "milk", "ja": "牛乳" },
         { "text": "fish", "ja": "魚" },
-        { "text": "I like apples.", "ja": "私はりんごが好きです。", "tokens": ["I", "like", "apples"] },
+        { "text": "I like apples.", "ja": "私はりんごが好きです。", "tokens": ["I", "like", "apples"], "blank": { "index": 2, "wrong": ["rice", "milk", "fish"] } },
         { "text": "I eat rice.", "ja": "私はごはんを食べます。", "tokens": ["I", "eat", "rice"] },
         { "text": "I drink milk.", "ja": "私は牛乳を飲みます。", "tokens": ["I", "drink", "milk"] },
-        { "text": "Fish is delicious.", "ja": "魚はおいしいです。", "tokens": ["fish", "is", "delicious"] }
+        { "text": "Fish is delicious.", "ja": "魚はおいしいです。", "tokens": ["fish", "is", "delicious"], "blank": { "index": 1, "wrong": ["am", "be", "do"] } }
       ] },
       { "id": "en-l1-05", "title": "家族と友だち", "items": [
         { "text": "family", "ja": "家族" },
         { "text": "mother", "ja": "母" },
         { "text": "father", "ja": "父" },
         { "text": "friend", "ja": "友だち" },
-        { "text": "This is my mother.", "ja": "こちらは私の母です。", "tokens": ["this", "is", "my", "mother"] },
+        { "text": "This is my mother.", "ja": "こちらは私の母です。", "tokens": ["this", "is", "my", "mother"], "blank": { "index": 3, "wrong": ["father", "friend", "family"] } },
         { "text": "My father is tall.", "ja": "父は背が高いです。", "tokens": ["my", "father", "is", "tall"] },
-        { "text": "He is my friend.", "ja": "彼は私の友だちです。", "tokens": ["he", "is", "my", "friend"] },
+        { "text": "He is my friend.", "ja": "彼は私の友だちです。", "tokens": ["he", "is", "my", "friend"], "blank": { "index": 2, "wrong": ["me", "I", "your"] } },
         { "text": "I love my family.", "ja": "私は家族が大好きです。", "tokens": ["I", "love", "my", "family"] }
       ] }
     ] },
@@ -60,8 +60,8 @@
         { "text": "bag", "ja": "かばん" },
         { "text": "shirt", "ja": "シャツ" },
         { "text": "How much is this?", "ja": "これはいくらですか？", "tokens": ["how", "much", "is", "this"] },
-        { "text": "This bag is cheap.", "ja": "このかばんは安いです。", "tokens": ["this", "bag", "is", "cheap"] },
-        { "text": "I want this shirt.", "ja": "このシャツが欲しいです。", "tokens": ["I", "want", "this", "shirt"] },
+        { "text": "This bag is cheap.", "ja": "このかばんは安いです。", "tokens": ["this", "bag", "is", "cheap"], "blank": { "index": 3, "wrong": ["expensive", "delicious", "tall"] } },
+        { "text": "I want this shirt.", "ja": "このシャツが欲しいです。", "tokens": ["I", "want", "this", "shirt"], "blank": { "index": 1, "wrong": ["wants", "wanting", "wanted"] } },
         { "text": "Can I try it on?", "ja": "試着してもいいですか？", "tokens": ["can", "I", "try", "it", "on"] }
       ] },
       { "id": "en-l2-02", "title": "カフェとレストラン", "items": [
@@ -70,8 +70,8 @@
         { "text": "cake", "ja": "ケーキ" },
         { "text": "tea", "ja": "紅茶" },
         { "text": "I'd like a coffee.", "ja": "コーヒーをお願いします。", "tokens": ["I'd", "like", "a", "coffee"] },
-        { "text": "Can I see the menu?", "ja": "メニューを見せてもらえますか？", "tokens": ["can", "I", "see", "the", "menu"] },
-        { "text": "I don't eat meat.", "ja": "私は肉を食べません。", "tokens": ["I", "don't", "eat", "meat"] },
+        { "text": "Can I see the menu?", "ja": "メニューを見せてもらえますか？", "tokens": ["can", "I", "see", "the", "menu"], "blank": { "index": 4, "wrong": ["check", "cake", "tea"] } },
+        { "text": "I don't eat meat.", "ja": "私は肉を食べません。", "tokens": ["I", "don't", "eat", "meat"], "blank": { "index": 1, "wrong": ["doesn't", "isn't", "aren't"] } },
         { "text": "Can I have the check?", "ja": "お会計をお願いできますか？", "tokens": ["can", "I", "have", "the", "check"] }
       ] },
       { "id": "en-l2-03", "title": "道と場所", "items": [
@@ -79,8 +79,8 @@
         { "text": "bank", "ja": "銀行" },
         { "text": "left", "ja": "左" },
         { "text": "right", "ja": "右" },
-        { "text": "Where is the station?", "ja": "駅はどこですか？", "tokens": ["where", "is", "the", "station"] },
-        { "text": "Is the bank far?", "ja": "銀行は遠いですか？", "tokens": ["is", "the", "bank", "far"] },
+        { "text": "Where is the station?", "ja": "駅はどこですか？", "tokens": ["where", "is", "the", "station"], "blank": { "index": 3, "wrong": ["bank", "menu", "bag"] } },
+        { "text": "Is the bank far?", "ja": "銀行は遠いですか？", "tokens": ["is", "the", "bank", "far"], "blank": { "index": 0, "wrong": ["are", "am", "do"] } },
         { "text": "Turn left here.", "ja": "ここで左に曲がってください。", "tokens": ["turn", "left", "here"] },
         { "text": "It is on the right.", "ja": "右側にあります。", "tokens": ["it", "is", "on", "the", "right"] }
       ] },
@@ -91,8 +91,8 @@
         { "text": "get up", "ja": "起きる" },
         { "text": "What time is it?", "ja": "何時ですか？", "tokens": ["what", "time", "is", "it"] },
         { "text": "It is seven o'clock.", "ja": "7時です。", "tokens": ["it", "is", "seven", "o'clock"] },
-        { "text": "I don't eat breakfast.", "ja": "私は朝ごはんを食べません。", "tokens": ["I", "don't", "eat", "breakfast"] },
-        { "text": "I go to bed late.", "ja": "私は寝るのが遅いです。", "tokens": ["I", "go", "to", "bed", "late"] }
+        { "text": "I don't eat breakfast.", "ja": "私は朝ごはんを食べません。", "tokens": ["I", "don't", "eat", "breakfast"], "blank": { "index": 3, "wrong": ["lunch", "dinner", "rice"] } },
+        { "text": "I go to bed late.", "ja": "私は寝るのが遅いです。", "tokens": ["I", "go", "to", "bed", "late"], "blank": { "index": 2, "wrong": ["in", "at", "on"] } }
       ] },
       { "id": "en-l2-05", "title": "好きなこと", "items": [
         { "text": "hobby", "ja": "趣味" },
@@ -100,8 +100,8 @@
         { "text": "movie", "ja": "映画" },
         { "text": "soccer", "ja": "サッカー" },
         { "text": "What are your hobbies?", "ja": "あなたの趣味は何ですか？", "tokens": ["what", "are", "your", "hobbies"] },
-        { "text": "I love music.", "ja": "私は音楽が大好きです。", "tokens": ["I", "love", "music"] },
-        { "text": "I can play soccer.", "ja": "私はサッカーができます。", "tokens": ["I", "can", "play", "soccer"] },
+        { "text": "I love music.", "ja": "私は音楽が大好きです。", "tokens": ["I", "love", "music"], "blank": { "index": 2, "wrong": ["soccer", "movies", "cake"] } },
+        { "text": "I can play soccer.", "ja": "私はサッカーができます。", "tokens": ["I", "can", "play", "soccer"], "blank": { "index": 1, "wrong": ["am", "is", "are"] } },
         { "text": "I want to watch movies.", "ja": "私は映画を見たいです。", "tokens": ["I", "want", "to", "watch", "movies"] }
       ] }
     ] },
@@ -111,19 +111,19 @@
         { "text": "train", "ja": "電車" },
         { "text": "ticket", "ja": "切符" },
         { "text": "passport", "ja": "パスポート" },
-        { "text": "I bought a ticket.", "ja": "切符を買いました。", "tokens": ["I", "bought", "a", "ticket"] },
+        { "text": "I bought a ticket.", "ja": "切符を買いました。", "tokens": ["I", "bought", "a", "ticket"], "blank": { "index": 1, "wrong": ["buy", "buying", "buys"] } },
         { "text": "The bus was late.", "ja": "バスが遅れました。", "tokens": ["the", "bus", "was", "late"] },
         { "text": "I am going to visit Kyoto.", "ja": "京都に行くつもりです。", "tokens": ["I", "am", "going", "to", "visit", "Kyoto"] },
-        { "text": "I have to take the train.", "ja": "電車に乗らなければなりません。", "tokens": ["I", "have", "to", "take", "the", "train"] }
+        { "text": "I have to take the train.", "ja": "電車に乗らなければなりません。", "tokens": ["I", "have", "to", "take", "the", "train"], "blank": { "index": 5, "wrong": ["bus", "ticket", "airport"] } }
       ] },
       { "id": "en-l3-02", "title": "天気と季節", "items": [
         { "text": "rain", "ja": "雨" },
         { "text": "snow", "ja": "雪" },
         { "text": "summer", "ja": "夏" },
         { "text": "winter", "ja": "冬" },
-        { "text": "It was very cold.", "ja": "とても寒かったです。", "tokens": ["it", "was", "very", "cold"] },
+        { "text": "It was very cold.", "ja": "とても寒かったです。", "tokens": ["it", "was", "very", "cold"], "blank": { "index": 3, "wrong": ["hot", "late", "expensive"] } },
         { "text": "It snowed a lot.", "ja": "雪がたくさん降りました。", "tokens": ["it", "snowed", "a", "lot"] },
-        { "text": "It is going to rain.", "ja": "雨が降りそうです。", "tokens": ["it", "is", "going", "to", "rain"] },
+        { "text": "It is going to rain.", "ja": "雨が降りそうです。", "tokens": ["it", "is", "going", "to", "rain"], "blank": { "index": 2, "wrong": ["go", "goes", "went"] } },
         { "text": "You will need an umbrella.", "ja": "傘が必要になります。", "tokens": ["you", "will", "need", "an", "umbrella"] }
       ] },
       { "id": "en-l3-03", "title": "予定と約束", "items": [
@@ -131,9 +131,9 @@
         { "text": "plan", "ja": "予定" },
         { "text": "busy", "ja": "忙しい" },
         { "text": "free", "ja": "ひま" },
-        { "text": "I will call you.", "ja": "あなたに電話します。", "tokens": ["I", "will", "call", "you"] },
+        { "text": "I will call you.", "ja": "あなたに電話します。", "tokens": ["I", "will", "call", "you"], "blank": { "index": 1, "wrong": ["am", "was", "does"] } },
         { "text": "I have other plans.", "ja": "ほかの予定があります。", "tokens": ["I", "have", "other", "plans"] },
-        { "text": "Are you free on Saturday?", "ja": "土曜日はひまですか？", "tokens": ["are", "you", "free", "on", "Saturday"] },
+        { "text": "Are you free on Saturday?", "ja": "土曜日はひまですか？", "tokens": ["are", "you", "free", "on", "Saturday"], "blank": { "index": 2, "wrong": ["busy", "late", "tall"] } },
         { "text": "Let's meet at the station.", "ja": "駅で会いましょう。", "tokens": ["let's", "meet", "at", "the", "station"] }
       ] },
       { "id": "en-l3-04", "title": "昨日のこと", "items": [
@@ -142,8 +142,8 @@
         { "text": "park", "ja": "公園" },
         { "text": "zoo", "ja": "動物園" },
         { "text": "What did you do?", "ja": "何をしましたか？", "tokens": ["what", "did", "you", "do"] },
-        { "text": "I watched a movie.", "ja": "映画を見ました。", "tokens": ["I", "watched", "a", "movie"] },
-        { "text": "I went to the park.", "ja": "公園に行きました。", "tokens": ["I", "went", "to", "the", "park"] },
+        { "text": "I watched a movie.", "ja": "映画を見ました。", "tokens": ["I", "watched", "a", "movie"], "blank": { "index": 1, "wrong": ["watching", "watches", "watch"] } },
+        { "text": "I went to the park.", "ja": "公園に行きました。", "tokens": ["I", "went", "to", "the", "park"], "blank": { "index": 4, "wrong": ["zoo", "station", "bank"] } },
         { "text": "We had a good time.", "ja": "楽しい時間を過ごしました。", "tokens": ["we", "had", "a", "good", "time"] }
       ] },
       { "id": "en-l3-05", "title": "体調", "items": [
@@ -152,9 +152,9 @@
         { "text": "hospital", "ja": "病院" },
         { "text": "a cold", "ja": "かぜ" },
         { "text": "I have a headache.", "ja": "頭が痛いです。", "tokens": ["I", "have", "a", "headache"] },
-        { "text": "I caught a cold.", "ja": "かぜをひきました。", "tokens": ["I", "caught", "a", "cold"] },
+        { "text": "I caught a cold.", "ja": "かぜをひきました。", "tokens": ["I", "caught", "a", "cold"], "blank": { "index": 1, "wrong": ["catch", "catches", "catching"] } },
         { "text": "I don't feel well.", "ja": "体調がよくありません。", "tokens": ["I", "don't", "feel", "well"] },
-        { "text": "I have to see a doctor.", "ja": "医者に行かなければなりません。", "tokens": ["I", "have", "to", "see", "a", "doctor"] }
+        { "text": "I have to see a doctor.", "ja": "医者に行かなければなりません。", "tokens": ["I", "have", "to", "see", "a", "doctor"], "blank": { "index": 5, "wrong": ["teacher", "student", "friend"] } }
       ] }
     ] },
     { "id": "l4", "lessons": [
@@ -163,19 +163,19 @@
         { "text": "coworker", "ja": "同僚" },
         { "text": "homework", "ja": "宿題" },
         { "text": "exam", "ja": "試験" },
-        { "text": "I work for a small company.", "ja": "私は小さな会社で働いています。", "tokens": ["I", "work", "for", "a", "small", "company"] },
+        { "text": "I work for a small company.", "ja": "私は小さな会社で働いています。", "tokens": ["I", "work", "for", "a", "small", "company"], "blank": { "index": 4, "wrong": ["big", "new", "busy"] } },
         { "text": "I take the bus to school.", "ja": "私はバスで学校に通っています。", "tokens": ["I", "take", "the", "bus", "to", "school"] },
         { "text": "I have a lot of homework.", "ja": "宿題がたくさんあります。", "tokens": ["I", "have", "a", "lot", "of", "homework"] },
-        { "text": "I was tired, so I went home.", "ja": "疲れていたので、家に帰りました。", "tokens": ["I", "was", "tired", "so", "I", "went", "home"] }
+        { "text": "I was tired, so I went home.", "ja": "疲れていたので、家に帰りました。", "tokens": ["I", "was", "tired", "so", "I", "went", "home"], "blank": { "index": 3, "wrong": ["but", "or", "because"] } }
       ] },
       { "id": "en-l4-02", "title": "ホテルと予約", "items": [
         { "text": "reservation", "ja": "予約" },
         { "text": "towel", "ja": "タオル" },
         { "text": "front desk", "ja": "フロント" },
         { "text": "elevator", "ja": "エレベーター" },
-        { "text": "Could I have another towel?", "ja": "タオルをもう1枚いただけますか？", "tokens": ["could", "I", "have", "another", "towel"] },
+        { "text": "Could I have another towel?", "ja": "タオルをもう1枚いただけますか？", "tokens": ["could", "I", "have", "another", "towel"], "blank": { "index": 4, "wrong": ["menu", "bag", "ticket"] } },
         { "text": "What time does check-in start?", "ja": "チェックインは何時からですか？", "tokens": ["what", "time", "does", "check-in", "start"] },
-        { "text": "I have a reservation for tonight.", "ja": "今夜の予約をしています。", "tokens": ["I", "have", "a", "reservation", "for", "tonight"] },
+        { "text": "I have a reservation for tonight.", "ja": "今夜の予約をしています。", "tokens": ["I", "have", "a", "reservation", "for", "tonight"], "blank": { "index": 4, "wrong": ["in", "at", "on"] } },
         { "text": "I'd like to cancel my reservation.", "ja": "予約をキャンセルしたいです。", "tokens": ["I'd", "like", "to", "cancel", "my", "reservation"] }
       ] },
       { "id": "en-l4-03", "title": "比べる", "items": [
@@ -184,28 +184,28 @@
         { "text": "the same", "ja": "同じ" },
         { "text": "different", "ja": "違う" },
         { "text": "This one is much better.", "ja": "こちらのほうがずっといいです。", "tokens": ["this", "one", "is", "much", "better"] },
-        { "text": "My sister is older than me.", "ja": "姉は私より年上です。", "tokens": ["my", "sister", "is", "older", "than", "me"] },
+        { "text": "My sister is older than me.", "ja": "姉は私より年上です。", "tokens": ["my", "sister", "is", "older", "than", "me"], "blank": { "index": 3, "wrong": ["younger", "taller", "faster"] } },
         { "text": "Is this cheaper than that one?", "ja": "これはあれより安いですか？", "tokens": ["is", "this", "cheaper", "than", "that", "one"] },
-        { "text": "The train is faster than the bus.", "ja": "電車はバスより速いです。", "tokens": ["the", "train", "is", "faster", "than", "the", "bus"] }
+        { "text": "The train is faster than the bus.", "ja": "電車はバスより速いです。", "tokens": ["the", "train", "is", "faster", "than", "the", "bus"], "blank": { "index": 4, "wrong": ["that", "then", "as"] } }
       ] },
       { "id": "en-l4-04", "title": "頼む・すすめる", "items": [
         { "text": "help", "ja": "手伝う" },
         { "text": "recommend", "ja": "すすめる" },
         { "text": "a favor", "ja": "頼みごと" },
         { "text": "of course", "ja": "もちろん" },
-        { "text": "Could you open the window?", "ja": "窓を開けていただけますか？", "tokens": ["could", "you", "open", "the", "window"] },
+        { "text": "Could you open the window?", "ja": "窓を開けていただけますか？", "tokens": ["could", "you", "open", "the", "window"], "blank": { "index": 2, "wrong": ["close", "watch", "cancel"] } },
         { "text": "Which dish do you recommend?", "ja": "どの料理がおすすめですか？", "tokens": ["which", "dish", "do", "you", "recommend"] },
         { "text": "You should try this cake.", "ja": "このケーキを食べてみるといいですよ。", "tokens": ["you", "should", "try", "this", "cake"] },
-        { "text": "Can you do me a favor?", "ja": "お願いを聞いてもらえますか？", "tokens": ["can", "you", "do", "me", "a", "favor"] }
+        { "text": "Can you do me a favor?", "ja": "お願いを聞いてもらえますか？", "tokens": ["can", "you", "do", "me", "a", "favor"], "blank": { "index": 3, "wrong": ["I", "my", "mine"] } }
       ] },
       { "id": "en-l4-05", "title": "経験", "items": [
         { "text": "experience", "ja": "経験" },
         { "text": "abroad", "ja": "海外" },
         { "text": "once", "ja": "1回" },
         { "text": "twice", "ja": "2回" },
-        { "text": "I have been to Canada.", "ja": "カナダに行ったことがあります。", "tokens": ["I", "have", "been", "to", "Canada"] },
+        { "text": "I have been to Canada.", "ja": "カナダに行ったことがあります。", "tokens": ["I", "have", "been", "to", "Canada"], "blank": { "index": 2, "wrong": ["be", "was", "being"] } },
         { "text": "Have you ever eaten sushi?", "ja": "すしを食べたことがありますか？", "tokens": ["have", "you", "ever", "eaten", "sushi"] },
-        { "text": "I have never been abroad.", "ja": "海外に行ったことがありません。", "tokens": ["I", "have", "never", "been", "abroad"] },
+        { "text": "I have never been abroad.", "ja": "海外に行ったことがありません。", "tokens": ["I", "have", "never", "been", "abroad"], "blank": { "index": 4, "wrong": ["home", "here", "there"] } },
         { "text": "I have seen this movie twice.", "ja": "この映画は2回見たことがあります。", "tokens": ["I", "have", "seen", "this", "movie", "twice"] }
       ] }
     ] },
@@ -215,10 +215,10 @@
         { "text": "agree", "ja": "賛成する" },
         { "text": "disagree", "ja": "反対する" },
         { "text": "maybe", "ja": "たぶん" },
-        { "text": "I don't think it's true.", "ja": "本当ではないと思います。", "tokens": ["I", "don't", "think", "it's", "true"] },
+        { "text": "I don't think it's true.", "ja": "本当ではないと思います。", "tokens": ["I", "don't", "think", "it's", "true"], "blank": { "index": 4, "wrong": ["false", "late", "cheap"] } },
         { "text": "What do you think about it?", "ja": "それについてどう思いますか？", "tokens": ["what", "do", "you", "think", "about", "it"] },
         { "text": "Do you think it will rain?", "ja": "雨が降ると思いますか？", "tokens": ["do", "you", "think", "it", "will", "rain"] },
-        { "text": "I don't agree with that idea.", "ja": "その考えには賛成できません。", "tokens": ["I", "don't", "agree", "with", "that", "idea"] }
+        { "text": "I don't agree with that idea.", "ja": "その考えには賛成できません。", "tokens": ["I", "don't", "agree", "with", "that", "idea"], "blank": { "index": 3, "wrong": ["of", "at", "for"] } }
       ] },
       { "id": "en-l5-02", "title": "理由と条件", "items": [
         { "text": "reason", "ja": "理由" },
@@ -226,9 +226,9 @@
         { "text": "if you want", "ja": "よかったら" },
         { "text": "in that case", "ja": "それなら" },
         { "text": "That's why I was late.", "ja": "だから遅れたのです。", "tokens": ["that's", "why", "I", "was", "late"] },
-        { "text": "Why are you studying English?", "ja": "なぜ英語を勉強しているのですか？", "tokens": ["why", "are", "you", "studying", "English"] },
+        { "text": "Why are you studying English?", "ja": "なぜ英語を勉強しているのですか？", "tokens": ["why", "are", "you", "studying", "English"], "blank": { "index": 3, "wrong": ["study", "studies", "studied"] } },
         { "text": "What if we miss the train?", "ja": "電車に乗り遅れたらどうしましょう？", "tokens": ["what", "if", "we", "miss", "the", "train"] },
-        { "text": "It was raining, so we took a taxi.", "ja": "雨が降っていたので、タクシーに乗りました。", "tokens": ["it", "was", "raining", "so", "we", "took", "a", "taxi"] }
+        { "text": "It was raining, so we took a taxi.", "ja": "雨が降っていたので、タクシーに乗りました。", "tokens": ["it", "was", "raining", "so", "we", "took", "a", "taxi"], "blank": { "index": 7, "wrong": ["bus", "train", "plane"] } }
       ] },
       { "id": "en-l5-03", "title": "困ったとき", "items": [
         { "text": "wallet", "ja": "財布" },
@@ -237,17 +237,17 @@
         { "text": "lost and found", "ja": "遺失物取扱所" },
         { "text": "Could you call the police?", "ja": "警察を呼んでいただけますか？", "tokens": ["could", "you", "call", "the", "police"] },
         { "text": "I'm not sure where I am.", "ja": "自分がどこにいるのかわかりません。", "tokens": ["I'm", "not", "sure", "where", "I", "am"] },
-        { "text": "Is there anyone who speaks Japanese?", "ja": "日本語を話せる人はいますか？", "tokens": ["is", "there", "anyone", "who", "speaks", "Japanese"] },
-        { "text": "I left my wallet on the train.", "ja": "電車に財布を忘れました。", "tokens": ["I", "left", "my", "wallet", "on", "the", "train"] }
+        { "text": "Is there anyone who speaks Japanese?", "ja": "日本語を話せる人はいますか？", "tokens": ["is", "there", "anyone", "who", "speaks", "Japanese"], "blank": { "index": 3, "wrong": ["which", "what", "where"] } },
+        { "text": "I left my wallet on the train.", "ja": "電車に財布を忘れました。", "tokens": ["I", "left", "my", "wallet", "on", "the", "train"], "blank": { "index": 3, "wrong": ["passport", "ticket", "bag"] } }
       ] },
       { "id": "en-l5-04", "title": "気持ちを伝える", "items": [
         { "text": "happy", "ja": "うれしい" },
         { "text": "sad", "ja": "悲しい" },
         { "text": "worried", "ja": "心配な" },
         { "text": "surprised", "ja": "驚いた" },
-        { "text": "I was worried about you.", "ja": "あなたのことを心配していました。", "tokens": ["I", "was", "worried", "about", "you"] },
+        { "text": "I was worried about you.", "ja": "あなたのことを心配していました。", "tokens": ["I", "was", "worried", "about", "you"], "blank": { "index": 2, "wrong": ["happy", "surprised", "sad"] } },
         { "text": "I'm sorry to hear that.", "ja": "それは残念でしたね。", "tokens": ["I'm", "sorry", "to", "hear", "that"] },
-        { "text": "Thank you for helping me.", "ja": "手伝ってくれてありがとうございます。", "tokens": ["thank", "you", "for", "helping", "me"] },
+        { "text": "Thank you for helping me.", "ja": "手伝ってくれてありがとうございます。", "tokens": ["thank", "you", "for", "helping", "me"], "blank": { "index": 3, "wrong": ["help", "helps", "helped"] } },
         { "text": "I'm so happy that you came.", "ja": "来てくれて本当にうれしいです。", "tokens": ["I'm", "so", "happy", "that", "you", "came"] }
       ] },
       { "id": "en-l5-05", "title": "これからの計画", "items": [
@@ -255,10 +255,10 @@
         { "text": "dream", "ja": "夢" },
         { "text": "goal", "ja": "目標" },
         { "text": "someday", "ja": "いつか" },
-        { "text": "I hope my dream comes true.", "ja": "夢がかなうといいです。", "tokens": ["I", "hope", "my", "dream", "comes", "true"] },
+        { "text": "I hope my dream comes true.", "ja": "夢がかなうといいです。", "tokens": ["I", "hope", "my", "dream", "comes", "true"], "blank": { "index": 4, "wrong": ["come", "coming", "came"] } },
         { "text": "What are your plans for the future?", "ja": "将来の計画は何ですか？", "tokens": ["what", "are", "your", "plans", "for", "the", "future"] },
         { "text": "I hope to work in another country.", "ja": "外国で働きたいと思っています。", "tokens": ["I", "hope", "to", "work", "in", "another", "country"] },
-        { "text": "I'm planning to move to a new city.", "ja": "新しい街に引っ越す予定です。", "tokens": ["I'm", "planning", "to", "move", "to", "a", "new", "city"] }
+        { "text": "I'm planning to move to a new city.", "ja": "新しい街に引っ越す予定です。", "tokens": ["I'm", "planning", "to", "move", "to", "a", "new", "city"], "blank": { "index": 6, "wrong": ["big", "small", "busy"] } }
       ] }
     ] }
   ]

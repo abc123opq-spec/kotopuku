@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 import { LANGS, LEVELS, getLang } from '../js/langs.js';
+import { blankParts } from '../js/quiz.js';
 
 const LESSONS_PER_LEVEL = 5;
 const ITEMS_PER_LESSON = 8;
@@ -10,8 +11,12 @@ const SENTENCES_MIN = 3;
 const SENTENCES_MAX = 4;
 const TOKENS_MIN = 3;
 const TOKENS_MAX = 8;
+const WRONG_COUNT = 3;
+// 穴埋め（blank）のある文の数。1レッスンにちょうどこの数
+const BLANKS_PER_LESSON = 2;
 
-const ITEM_KEYS = ['text', 'ja', 'reading', 'tokens'];
+const ITEM_KEYS = ['text', 'ja', 'reading', 'tokens', 'blank'];
+const BLANK_KEYS = ['index', 'wrong'];
 const PUNCT = /[.,!?;:¿¡。，、？！；：…"“”«»]/g;
 const BAD_SPACE = /^\s|\s$|\s\s|[\t\n\r　]/;
 const CURLY = /[’‘]/;
@@ -23,6 +28,35 @@ export function normalizeText(text) {
 }
 
 const isText = (v) => typeof v === 'string' && v !== '';
+const lower = (s) => s.toLowerCase();
+// アクセント記号を除いた小文字のつづり（ou と où を同じとみなす）
+const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+// 穴埋めの中身の検査。エラーの文を配列で返す。sentences：同じファイルの全部の文（normalizeText 済み）
+function checkBlank(item, sentences) {
+  const { blank, tokens } = item;
+  if (tokens === undefined) return ['blank は文（tokens のある項目）にだけ付けます'];
+  if (!blank || typeof blank !== 'object' || Array.isArray(blank)) return ['blank は { "index": 数, "wrong": [3つ] } の形で書きます'];
+  const errors = Object.keys(blank).filter((key) => !BLANK_KEYS.includes(key)).map((key) => `blank に知らないキー「${key}」があります`);
+  const { index, wrong } = blank;
+  const indexOk = Array.isArray(tokens) && Number.isInteger(index) && index >= 0 && index < tokens.length;
+  if (!indexOk) errors.push(`blank の index は 0〜${(tokens?.length ?? 1) - 1} の整数で書きます（いま ${JSON.stringify(index)}）`);
+  if (!Array.isArray(wrong) || wrong.length !== WRONG_COUNT) return [...errors, `blank の wrong（誤答）は${WRONG_COUNT}つ必要です`];
+  if (wrong.some((w) => !isText(w) || /\s/.test(w) || normalizeText(w) !== lower(w) || CURLY.test(w))) {
+    return [...errors, 'blank の wrong に、空・空白入り・句読点入り・曲がったアポストロフィの語があります（札と同じ書き方にする）'];
+  }
+  if (new Set(wrong.map(lower)).size !== wrong.length) errors.push('blank の wrong に同じ語が2つあります');
+  if (!indexOk) return errors;
+  if (wrong.map(lower).includes(lower(tokens[index]))) errors.push(`blank の wrong に、正解と同じ語「${tokens[index]}」があります`);
+  const parts = isText(item.text) ? blankParts(item) : null;
+  if (!parts) return [...errors, 'blank の空欄の位置を text の中で決められません（tokens と text を見直す）'];
+  for (const w of wrong) {
+    if (sentences.has(normalizeText(parts.before + w + parts.after))) {
+      errors.push(`blank の誤答「${w}」を入れると、同じファイルにある別の文と同じになります`);
+    }
+  }
+  return errors;
+}
 
 export function validateLang(data, langId) {
   const errors = [];
@@ -38,6 +72,8 @@ export function validateLang(data, langId) {
   }
 
   const seenText = new Map(); // text → 最初に出たレッスン ID
+  const allSentences = new Set(data.levels.flatMap((lv) => lv?.lessons ?? []).flatMap((ls) => ls?.items ?? [])
+    .filter((it) => it?.tokens !== undefined && isText(it.text)).map((it) => normalizeText(it.text)));
   data.levels.forEach((level, li) => {
     const levelId = LEVELS[li]?.id;
     if (!level || level.id !== levelId) errors.push(`${langId}: ${li + 1}番目のレベルの id が「${level?.id}」です（「${levelId}」にする）`);
@@ -46,6 +82,7 @@ export function validateLang(data, langId) {
       errors.push(`${langId} ${levelId}: レッスンは${LESSONS_PER_LEVEL}つ必要です（いま${lessons.length}つ）`);
     }
     const seenJaInLevel = new Map(); // ja → 最初に出たレッスン ID
+    const seenReadingInLevel = new Map(); // 単語の読み方（小文字）→ 最初に出た text
 
     lessons.forEach((lesson, ni) => {
       const wantId = `${langId}-${levelId}-0${ni + 1}`;
@@ -60,7 +97,13 @@ export function validateLang(data, langId) {
         errors.push(`${id}: 文（tokens のある項目）は${SENTENCES_MIN}〜${SENTENCES_MAX}つ必要です（いま${sentences}つ）`);
       }
 
+      const blanks = items.filter((it) => it && it.blank !== undefined).length;
+      if (blanks !== BLANKS_PER_LESSON) {
+        errors.push(`${id}: 穴埋め（blank）のある文は、ちょうど${BLANKS_PER_LESSON}つにします（いま${blanks}つ）`);
+      }
+
       const seenInLesson = { text: new Set(), ja: new Set() };
+      const seenPlain = new Map(); // 単語の、アクセント記号を除いたつづり → 最初に出た text
       items.forEach((item, ii) => {
         if (!item || typeof item !== 'object') {
           errors.push(`${id} ${ii + 1}番目: 項目の形が正しくありません`);
@@ -95,6 +138,22 @@ export function validateLang(data, langId) {
           }
           seenInLesson.ja.add(item.ja);
           if (!seenJaInLevel.has(item.ja)) seenJaInLevel.set(item.ja, id);
+        }
+
+        if (item.blank !== undefined) checkBlank(item, allSentences).forEach(err);
+
+        // 聞いて文字を選ぶ問題で、聞き分けられない・見分けにくい単語の組（警告）
+        if (item.tokens === undefined && isText(item.text)) {
+          if (lang.reading && isText(item.reading)) {
+            const first = seenReadingInLevel.get(lower(item.reading));
+            if (first && first !== item.text) warnings.push(`${at}: 読み方「${item.reading}」が、同じレベルの「${first}」と同じです`);
+            else seenReadingInLevel.set(lower(item.reading), item.text);
+          }
+          if (!lang.reading) {
+            const first = seenPlain.get(plain(item.text));
+            if (first && first !== item.text) warnings.push(`${at}: アクセント記号を除くと、同じレッスンの「${first}」と同じつづりです`);
+            else seenPlain.set(plain(item.text), item.text);
+          }
         }
 
         if (item.tokens !== undefined) {
