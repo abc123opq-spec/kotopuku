@@ -12,7 +12,7 @@
         { "text": "Bonjour à tous !", "ja": "みなさん、こんにちは。", "tokens": ["bonjour", "à", "tous"] },
         { "text": "À tout à l'heure !", "ja": "またあとで。", "tokens": ["à", "tout", "à", "l'heure"] }
       ] },
-      { "id": "fr-l1-02", "title": "じこしょうかい", "items": [
+      { "id": "fr-l1-02", "title": "自己紹介", "items": [
         { "text": "Enchanté", "ja": "はじめまして" },
         { "text": "un nom", "ja": "名前" },
         { "text": "un pays", "ja": "国" },
@@ -22,7 +22,7 @@
         { "text": "J'habite à Tokyo.", "ja": "私は東京に住んでいます。", "tokens": ["j'habite", "à", "Tokyo"] },
         { "text": "Je suis étudiant.", "ja": "私は学生です。", "tokens": ["je", "suis", "étudiant"] }
       ] },
-      { "id": "fr-l1-03", "title": "かず", "items": [
+      { "id": "fr-l1-03", "title": "数", "items": [
         { "text": "trois", "ja": "3" },
         { "text": "cinq", "ja": "5" },
         { "text": "sept", "ja": "7" },
@@ -32,7 +32,7 @@
         { "text": "Nous sommes quatre.", "ja": "私たちは4人です。", "tokens": ["nous", "sommes", "quatre"] },
         { "text": "J'ai deux chats.", "ja": "私は猫を2匹飼っています。", "tokens": ["j'ai", "deux", "chats"] }
       ] },
-      { "id": "fr-l1-04", "title": "たべもの・のみもの", "items": [
+      { "id": "fr-l1-04", "title": "食べ物・飲み物", "items": [
         { "text": "un café", "ja": "コーヒー" },
         { "text": "un thé", "ja": "紅茶" },
         { "text": "une pomme", "ja": "りんご" },
@@ -42,7 +42,7 @@
         { "text": "Je bois du thé.", "ja": "私は紅茶を飲みます。", "tokens": ["je", "bois", "du", "thé"] },
         { "text": "C'est très bon !", "ja": "とてもおいしいです。", "tokens": ["c'est", "très", "bon"] }
       ] },
-      { "id": "fr-l1-05", "title": "かぞくと ともだち", "items": [
+      { "id": "fr-l1-05", "title": "家族と友だち", "items": [
         { "text": "une famille", "ja": "家族" },
         { "text": "un père", "ja": "父" },
         { "text": "une mère", "ja": "母" },
@@ -54,7 +54,7 @@
       ] }
     ] },
     { "id": "l2", "lessons": [
-      { "id": "fr-l2-01", "title": "かいもの", "items": [
+      { "id": "fr-l2-01", "title": "買い物", "items": [
         { "text": "S'il vous plaît", "ja": "お願いします" },
         { "text": "une chemise", "ja": "シャツ" },
         { "text": "une robe", "ja": "ワンピース" },
@@ -74,7 +74,7 @@
         { "text": "Je n'aime pas la viande.", "ja": "私は肉が好きではありません。", "tokens": ["je", "n'aime", "pas", "la", "viande"] },
         { "text": "On peut payer par carte ?", "ja": "カードで払えますか？", "tokens": ["on", "peut", "payer", "par", "carte"] }
       ] },
-      { "id": "fr-l2-03", "title": "みちと ばしょ", "items": [
+      { "id": "fr-l2-03", "title": "道と場所", "items": [
         { "text": "une banque", "ja": "銀行" },
         { "text": "à droite", "ja": "右に" },
         { "text": "à gauche", "ja": "左に" },
@@ -84,7 +84,7 @@
         { "text": "Tournez à gauche.", "ja": "左に曲がってください。", "tokens": ["tournez", "à", "gauche"] },
         { "text": "La pharmacie est en face.", "ja": "薬局は向かいにあります。", "tokens": ["la", "pharmacie", "est", "en", "face"] }
       ] },
-      { "id": "fr-l2-04", "title": "いちにちの すごしかた", "items": [
+      { "id": "fr-l2-04", "title": "一日の過ごし方", "items": [
         { "text": "se lever", "ja": "起きる" },
         { "text": "travailler", "ja": "働く" },
         { "text": "un petit-déjeuner", "ja": "朝ごはん" },
@@ -94,7 +94,7 @@
         { "text": "Je prends le bus.", "ja": "私はバスに乗ります。", "tokens": ["je", "prends", "le", "bus"] },
         { "text": "Je me couche tard.", "ja": "私は遅く寝ます。", "tokens": ["je", "me", "couche", "tard"] }
       ] },
-      { "id": "fr-l2-05", "title": "すきなこと", "items": [
+      { "id": "fr-l2-05", "title": "好きなこと", "items": [
         { "text": "chanter", "ja": "歌う" },
         { "text": "nager", "ja": "泳ぐ" },
         { "text": "cuisiner", "ja": "料理する" },
@@ -106,7 +106,7 @@
       ] }
     ] },
     { "id": "l3", "lessons": [
-      { "id": "fr-l3-01", "title": "りょこうと のりもの", "items": [
+      { "id": "fr-l3-01", "title": "旅行と乗り物", "items": [
         { "text": "un train", "ja": "電車" },
         { "text": "un avion", "ja": "飛行機" },
         { "text": "un aéroport", "ja": "空港" },
@@ -116,7 +116,7 @@
         { "text": "Il faut changer de train.", "ja": "電車を乗り換えなければなりません。", "tokens": ["il", "faut", "changer", "de", "train"] },
         { "text": "Ma valise est trop lourde.", "ja": "私のスーツケースは重すぎます。", "tokens": ["ma", "valise", "est", "trop", "lourde"] }
       ] },
-      { "id": "fr-l3-02", "title": "てんきと きせつ", "items": [
+      { "id": "fr-l3-02", "title": "天気と季節", "items": [
         { "text": "Il fait chaud", "ja": "暑い" },
         { "text": "Il fait froid", "ja": "寒い" },
         { "text": "Il pleut", "ja": "雨が降る" },
@@ -126,7 +126,7 @@
         { "text": "Il y a du vent.", "ja": "風が吹いています。", "tokens": ["il", "y", "a", "du", "vent"] },
         { "text": "J'aime beaucoup l'automne.", "ja": "私は秋が大好きです。", "tokens": ["j'aime", "beaucoup", "l'automne"] }
       ] },
-      { "id": "fr-l3-03", "title": "よていと やくそく", "items": [
+      { "id": "fr-l3-03", "title": "予定と約束", "items": [
         { "text": "demain", "ja": "あした" },
         { "text": "ce soir", "ja": "今夜" },
         { "text": "la semaine prochaine", "ja": "来週" },
@@ -136,7 +136,7 @@
         { "text": "Je dois finir mon travail.", "ja": "仕事を終わらせなければなりません。", "tokens": ["je", "dois", "finir", "mon", "travail"] },
         { "text": "Rendez-vous à la gare.", "ja": "駅で会いましょう。", "tokens": ["rendez-vous", "à", "la", "gare"] }
       ] },
-      { "id": "fr-l3-04", "title": "きのうのこと", "items": [
+      { "id": "fr-l3-04", "title": "昨日のこと", "items": [
         { "text": "hier", "ja": "きのう" },
         { "text": "un musée", "ja": "美術館" },
         { "text": "une promenade", "ja": "散歩" },
@@ -146,7 +146,7 @@
         { "text": "Je suis rentré tard.", "ja": "私は遅く帰りました。", "tokens": ["je", "suis", "rentré", "tard"] },
         { "text": "J'ai regardé un film.", "ja": "映画を見ました。", "tokens": ["j'ai", "regardé", "un", "film"] }
       ] },
-      { "id": "fr-l3-05", "title": "たいちょう", "items": [
+      { "id": "fr-l3-05", "title": "体調", "items": [
         { "text": "un médecin", "ja": "医者" },
         { "text": "un médicament", "ja": "薬" },
         { "text": "malade", "ja": "病気の" },
@@ -158,7 +158,7 @@
       ] }
     ] },
     { "id": "l4", "lessons": [
-      { "id": "fr-l4-01", "title": "しごとと がっこう", "items": [
+      { "id": "fr-l4-01", "title": "仕事と学校", "items": [
         { "text": "un collègue", "ja": "同僚" },
         { "text": "un professeur", "ja": "先生" },
         { "text": "un examen", "ja": "試験" },
@@ -168,7 +168,7 @@
         { "text": "Je cherche un nouveau travail.", "ja": "新しい仕事を探しています。", "tokens": ["je", "cherche", "un", "nouveau", "travail"] },
         { "text": "Ma collègue parle trois langues.", "ja": "私の同僚は3か国語を話します。", "tokens": ["ma", "collègue", "parle", "trois", "langues"] }
       ] },
-      { "id": "fr-l4-02", "title": "ホテルと よやく", "items": [
+      { "id": "fr-l4-02", "title": "ホテルと予約", "items": [
         { "text": "une chambre", "ja": "部屋" },
         { "text": "une réservation", "ja": "予約" },
         { "text": "une clé", "ja": "鍵" },
@@ -178,7 +178,7 @@
         { "text": "Je voudrais une chambre calme.", "ja": "静かな部屋をお願いしたいです。", "tokens": ["je", "voudrais", "une", "chambre", "calme"] },
         { "text": "Pourriez-vous me réveiller à sept heures ?", "ja": "7時に起こしていただけますか？", "tokens": ["pourriez-vous", "me", "réveiller", "à", "sept", "heures"] }
       ] },
-      { "id": "fr-l4-03", "title": "くらべる", "items": [
+      { "id": "fr-l4-03", "title": "比べる", "items": [
         { "text": "petit", "ja": "小さい" },
         { "text": "rapide", "ja": "速い" },
         { "text": "lent", "ja": "遅い" },
@@ -188,7 +188,7 @@
         { "text": "L'avion est plus rapide que le train.", "ja": "飛行機は電車より速いです。", "tokens": ["l'avion", "est", "plus", "rapide", "que", "le", "train"] },
         { "text": "Tu parles mieux que moi.", "ja": "あなたは私より話すのが上手です。", "tokens": ["tu", "parles", "mieux", "que", "moi"] }
       ] },
-      { "id": "fr-l4-04", "title": "たのむ・すすめる", "items": [
+      { "id": "fr-l4-04", "title": "頼む・すすめる", "items": [
         { "text": "aider", "ja": "手伝う" },
         { "text": "recommander", "ja": "すすめる" },
         { "text": "essayer", "ja": "試す" },
@@ -198,7 +198,7 @@
         { "text": "Je vous recommande ce restaurant.", "ja": "このレストランをおすすめします。", "tokens": ["je", "vous", "recommande", "ce", "restaurant"] },
         { "text": "Vous devriez essayer ce plat.", "ja": "この料理を食べてみたほうがいいですよ。", "tokens": ["vous", "devriez", "essayer", "ce", "plat"] }
       ] },
-      { "id": "fr-l4-05", "title": "けいけん", "items": [
+      { "id": "fr-l4-05", "title": "経験", "items": [
         { "text": "déjà", "ja": "もう" },
         { "text": "jamais", "ja": "一度も〜ない" },
         { "text": "une fois", "ja": "1回" },
@@ -210,7 +210,7 @@
       ] }
     ] },
     { "id": "l5", "lessons": [
-      { "id": "fr-l5-01", "title": "いけんを いう", "items": [
+      { "id": "fr-l5-01", "title": "意見を言う", "items": [
         { "text": "à mon avis", "ja": "私の考えでは" },
         { "text": "être d'accord", "ja": "賛成する" },
         { "text": "vrai", "ja": "本当の" },
@@ -220,7 +220,7 @@
         { "text": "Je trouve que ce film est intéressant.", "ja": "この映画はおもしろいと思います。", "tokens": ["je", "trouve", "que", "ce", "film", "est", "intéressant"] },
         { "text": "Tu as tout à fait raison.", "ja": "まったくあなたの言うとおりです。", "tokens": ["tu", "as", "tout", "à", "fait", "raison"] }
       ] },
-      { "id": "fr-l5-02", "title": "りゆうと じょうけん", "items": [
+      { "id": "fr-l5-02", "title": "理由と条件", "items": [
         { "text": "si", "ja": "もし" },
         { "text": "parce que", "ja": "なぜなら" },
         { "text": "sinon", "ja": "そうでなければ" },
@@ -230,7 +230,7 @@
         { "text": "J'apprends le français parce que j'aime Paris.", "ja": "パリが好きなので、フランス語を勉強しています。", "tokens": ["j'apprends", "le", "français", "parce", "que", "j'aime", "Paris"] },
         { "text": "Dépêche-toi, sinon tu vas être en retard.", "ja": "急がないと遅刻しますよ。", "tokens": ["dépêche-toi", "sinon", "tu", "vas", "être", "en", "retard"] }
       ] },
-      { "id": "fr-l5-03", "title": "こまったとき", "items": [
+      { "id": "fr-l5-03", "title": "困ったとき", "items": [
         { "text": "Au secours", "ja": "助けて" },
         { "text": "un passeport", "ja": "パスポート" },
         { "text": "une ambassade", "ja": "大使館" },
@@ -240,7 +240,7 @@
         { "text": "Mon téléphone ne marche plus.", "ja": "私の電話が動かなくなりました。", "tokens": ["mon", "téléphone", "ne", "marche", "plus"] },
         { "text": "Est-ce que vous pouvez appeler la police ?", "ja": "警察を呼んでいただけますか？", "tokens": ["est-ce", "que", "vous", "pouvez", "appeler", "la", "police"] }
       ] },
-      { "id": "fr-l5-04", "title": "きもちを つたえる", "items": [
+      { "id": "fr-l5-04", "title": "気持ちを伝える", "items": [
         { "text": "inquiet", "ja": "心配な" },
         { "text": "déçu", "ja": "がっかりした" },
         { "text": "fier", "ja": "誇らしい" },
@@ -250,7 +250,7 @@
         { "text": "Merci beaucoup pour ton aide.", "ja": "手伝ってくれて本当にありがとうございます。", "tokens": ["merci", "beaucoup", "pour", "ton", "aide"] },
         { "text": "Je suis triste parce que mon ami déménage.", "ja": "友だちが引っ越すので悲しいです。", "tokens": ["je", "suis", "triste", "parce", "que", "mon", "ami", "déménage"] }
       ] },
-      { "id": "fr-l5-05", "title": "これからの けいかく", "items": [
+      { "id": "fr-l5-05", "title": "これからの計画", "items": [
         { "text": "un projet", "ja": "計画" },
         { "text": "l'année prochaine", "ja": "来年" },
         { "text": "bientôt", "ja": "もうすぐ" },

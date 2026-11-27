@@ -12,7 +12,7 @@
         { "text": "좋은 하루 보내세요.", "reading": "joeun haru bonaeseyo", "ja": "よい一日をお過ごしください。", "tokens": ["좋은", "하루", "보내세요"] },
         { "text": "새해 복 많이 받으세요.", "reading": "saehae bok mani badeuseyo", "ja": "明けましておめでとうございます。", "tokens": ["새해", "복", "많이", "받으세요"] }
       ] },
-      { "id": "ko-l1-02", "title": "じこしょうかい", "items": [
+      { "id": "ko-l1-02", "title": "自己紹介", "items": [
         { "text": "이름", "reading": "ireum", "ja": "名前" },
         { "text": "학생", "reading": "haksaeng", "ja": "学生" },
         { "text": "회사원", "reading": "hoesawon", "ja": "会社員" },
@@ -22,7 +22,7 @@
         { "text": "저는 도쿄에 살아요.", "reading": "jeoneun dokyoe sarayo", "ja": "私は東京に住んでいます。", "tokens": ["저는", "도쿄에", "살아요"] },
         { "text": "앞으로 잘 부탁합니다.", "reading": "apeuro jal butakamnida", "ja": "これからよろしくお願いします。", "tokens": ["앞으로", "잘", "부탁합니다"] }
       ] },
-      { "id": "ko-l1-03", "title": "かず", "items": [
+      { "id": "ko-l1-03", "title": "数", "items": [
         { "text": "하나", "reading": "hana", "ja": "1つ" },
         { "text": "둘", "reading": "dul", "ja": "2つ" },
         { "text": "셋", "reading": "set", "ja": "3つ" },
@@ -32,7 +32,7 @@
         { "text": "사과가 두 개 있어요.", "reading": "sagwaga du gae isseoyo", "ja": "りんごが2つあります。", "tokens": ["사과가", "두", "개", "있어요"] },
         { "text": "학생이 세 명 있어요.", "reading": "haksaengi se myeong isseoyo", "ja": "学生が3人います。", "tokens": ["학생이", "세", "명", "있어요"] }
       ] },
-      { "id": "ko-l1-04", "title": "たべもの・のみもの", "items": [
+      { "id": "ko-l1-04", "title": "食べ物・飲み物", "items": [
         { "text": "물", "reading": "mul", "ja": "水" },
         { "text": "밥", "reading": "bap", "ja": "ごはん" },
         { "text": "빵", "reading": "ppang", "ja": "パン" },
@@ -42,7 +42,7 @@
         { "text": "따뜻한 커피를 마셔요.", "reading": "ttatteutan keopireul masyeoyo", "ja": "温かいコーヒーを飲みます。", "tokens": ["따뜻한", "커피를", "마셔요"] },
         { "text": "물 한 잔 주세요.", "reading": "mul han jan juseyo", "ja": "水を1杯ください。", "tokens": ["물", "한", "잔", "주세요"] }
       ] },
-      { "id": "ko-l1-05", "title": "かぞくと ともだち", "items": [
+      { "id": "ko-l1-05", "title": "家族と友だち", "items": [
         { "text": "어머니", "reading": "eomeoni", "ja": "母" },
         { "text": "아버지", "reading": "abeoji", "ja": "父" },
         { "text": "친구", "reading": "chingu", "ja": "友だち" },
@@ -54,7 +54,7 @@
       ] }
     ] },
     { "id": "l2", "lessons": [
-      { "id": "ko-l2-01", "title": "かいもの", "items": [
+      { "id": "ko-l2-01", "title": "買い物", "items": [
         { "text": "가게", "reading": "gage", "ja": "店" },
         { "text": "돈", "reading": "don", "ja": "お金" },
         { "text": "옷", "reading": "ot", "ja": "服" },
@@ -74,7 +74,7 @@
         { "text": "이 음식은 안 매워요?", "reading": "i eumsigeun an maewoyo", "ja": "この料理は辛くないですか？", "tokens": ["이", "음식은", "안", "매워요"] },
         { "text": "따뜻한 차를 마시고 싶어요.", "reading": "ttatteutan chareul masigo sipeoyo", "ja": "温かいお茶が飲みたいです。", "tokens": ["따뜻한", "차를", "마시고", "싶어요"] }
       ] },
-      { "id": "ko-l2-03", "title": "みちと ばしょ", "items": [
+      { "id": "ko-l2-03", "title": "道と場所", "items": [
         { "text": "역", "reading": "yeok", "ja": "駅" },
         { "text": "은행", "reading": "eunhaeng", "ja": "銀行" },
         { "text": "오른쪽", "reading": "oreunjjok", "ja": "右" },
@@ -84,7 +84,7 @@
         { "text": "은행 앞에서 오른쪽으로 가세요.", "reading": "eunhaeng apeseo oreunjjogeuro gaseyo", "ja": "銀行の前で右に行ってください。", "tokens": ["은행", "앞에서", "오른쪽으로", "가세요"] },
         { "text": "여기에서 걸어서 갈 수 있어요?", "reading": "yeogieseo georeoseo gal su isseoyo", "ja": "ここから歩いて行けますか？", "tokens": ["여기에서", "걸어서", "갈", "수", "있어요"] }
       ] },
-      { "id": "ko-l2-04", "title": "いちにちの すごしかた", "items": [
+      { "id": "ko-l2-04", "title": "一日の過ごし方", "items": [
         { "text": "아침", "reading": "achim", "ja": "朝" },
         { "text": "저녁", "reading": "jeonyeok", "ja": "夕方" },
         { "text": "일어나다", "reading": "ireonada", "ja": "起きる" },
@@ -94,7 +94,7 @@
         { "text": "아침 일곱 시에 일어나요.", "reading": "achim ilgop sie ireonayo", "ja": "朝7時に起きます。", "tokens": ["아침", "일곱", "시에", "일어나요"] },
         { "text": "밤 열한 시에 자요.", "reading": "bam yeolhan sie jayo", "ja": "夜11時に寝ます。", "tokens": ["밤", "열한", "시에", "자요"] }
       ] },
-      { "id": "ko-l2-05", "title": "すきなこと", "items": [
+      { "id": "ko-l2-05", "title": "好きなこと", "items": [
         { "text": "음악", "reading": "eumak", "ja": "音楽" },
         { "text": "영화", "reading": "yeonghwa", "ja": "映画" },
         { "text": "운동", "reading": "undong", "ja": "運動" },
@@ -106,7 +106,7 @@
       ] }
     ] },
     { "id": "l3", "lessons": [
-      { "id": "ko-l3-01", "title": "りょこうと のりもの", "items": [
+      { "id": "ko-l3-01", "title": "旅行と乗り物", "items": [
         { "text": "비행기", "reading": "bihaenggi", "ja": "飛行機" },
         { "text": "지하철", "reading": "jihacheol", "ja": "地下鉄" },
         { "text": "공항", "reading": "gonghang", "ja": "空港" },
@@ -116,7 +116,7 @@
         { "text": "내일은 일찍 출발해야 해요.", "reading": "naeireun iljjik chulbalhaeya haeyo", "ja": "明日は早く出発しなければなりません。", "tokens": ["내일은", "일찍", "출발해야", "해요"] },
         { "text": "비행기표를 두 장 샀어요.", "reading": "bihaenggipyoreul du jang sasseoyo", "ja": "飛行機のきっぷを2枚買いました。", "tokens": ["비행기표를", "두", "장", "샀어요"] }
       ] },
-      { "id": "ko-l3-02", "title": "てんきと きせつ", "items": [
+      { "id": "ko-l3-02", "title": "天気と季節", "items": [
         { "text": "봄", "reading": "bom", "ja": "春" },
         { "text": "여름", "reading": "yeoreum", "ja": "夏" },
         { "text": "가을", "reading": "gaeul", "ja": "秋" },
@@ -126,7 +126,7 @@
         { "text": "작년 겨울은 아주 추웠어요.", "reading": "jangnyeon gyeoureun aju chuwosseoyo", "ja": "去年の冬はとても寒かったです。", "tokens": ["작년", "겨울은", "아주", "추웠어요"] },
         { "text": "오늘은 우산을 가져가야 해요.", "reading": "oneureun usaneul gajyeogaya haeyo", "ja": "今日は傘を持って行かなければなりません。", "tokens": ["오늘은", "우산을", "가져가야", "해요"] }
       ] },
-      { "id": "ko-l3-03", "title": "よていと やくそく", "items": [
+      { "id": "ko-l3-03", "title": "予定と約束", "items": [
         { "text": "약속", "reading": "yaksok", "ja": "約束" },
         { "text": "주말", "reading": "jumal", "ja": "週末" },
         { "text": "항상", "reading": "hangsang", "ja": "いつも" },
@@ -136,7 +136,7 @@
         { "text": "약속 시간에 늦지 마세요.", "reading": "yaksok sigane neutji maseyo", "ja": "約束の時間に遅れないでください。", "tokens": ["약속", "시간에", "늦지", "마세요"] },
         { "text": "이번 주말에 뭐 할 거예요?", "reading": "ibeon jumare mwo hal geoyeyo", "ja": "今週末は何をするつもりですか？", "tokens": ["이번", "주말에", "뭐", "할", "거예요"] }
       ] },
-      { "id": "ko-l3-04", "title": "きのうのこと", "items": [
+      { "id": "ko-l3-04", "title": "昨日のこと", "items": [
         { "text": "어제", "reading": "eoje", "ja": "昨日" },
         { "text": "숙제", "reading": "sukje", "ja": "宿題" },
         { "text": "도서관", "reading": "doseogwan", "ja": "図書館" },
@@ -146,7 +146,7 @@
         { "text": "재미있는 책을 두 권 읽었어요.", "reading": "jaemiinneun chaegeul du gwon ilgeosseoyo", "ja": "おもしろい本を2冊読みました。", "tokens": ["재미있는", "책을", "두", "권", "읽었어요"] },
         { "text": "방 청소를 하고 일찍 잤어요.", "reading": "bang cheongsoreul hago iljjik jasseoyo", "ja": "部屋の掃除をして、早く寝ました。", "tokens": ["방", "청소를", "하고", "일찍", "잤어요"] }
       ] },
-      { "id": "ko-l3-05", "title": "たいちょう", "items": [
+      { "id": "ko-l3-05", "title": "体調", "items": [
         { "text": "머리", "reading": "meori", "ja": "頭" },
         { "text": "배", "reading": "bae", "ja": "おなか" },
         { "text": "감기", "reading": "gamgi", "ja": "かぜ" },
@@ -158,7 +158,7 @@
       ] }
     ] },
     { "id": "l4", "lessons": [
-      { "id": "ko-l4-01", "title": "しごとと がっこう", "items": [
+      { "id": "ko-l4-01", "title": "仕事と学校", "items": [
         { "text": "회의", "reading": "hoeui", "ja": "会議" },
         { "text": "수업", "reading": "sueop", "ja": "授業" },
         { "text": "시험", "reading": "siheom", "ja": "試験" },
@@ -168,7 +168,7 @@
         { "text": "시험이 있을 때는 도서관에서 공부해요.", "reading": "siheomi isseul ttaeneun doseogwaneseo gongbuhaeyo", "ja": "試験があるときは図書館で勉強します。", "tokens": ["시험이", "있을", "때는", "도서관에서", "공부해요"] },
         { "text": "길이 많이 막혀서 회사에 지각했어요.", "reading": "giri mani makyeoseo hoesae jigakaesseoyo", "ja": "道がとても混んでいたので、会社に遅刻しました。", "tokens": ["길이", "많이", "막혀서", "회사에", "지각했어요"] }
       ] },
-      { "id": "ko-l4-02", "title": "ホテルと よやく", "items": [
+      { "id": "ko-l4-02", "title": "ホテルと予約", "items": [
         { "text": "예약", "reading": "yeyak", "ja": "予約" },
         { "text": "방", "reading": "bang", "ja": "部屋" },
         { "text": "열쇠", "reading": "yeolsoe", "ja": "かぎ" },
@@ -178,7 +178,7 @@
         { "text": "방이 추우니까 담요를 하나 더 주세요.", "reading": "bangi chuunikka damnyoreul hana deo juseyo", "ja": "部屋が寒いので、毛布をもう1枚ください。", "tokens": ["방이", "추우니까", "담요를", "하나", "더", "주세요"] },
         { "text": "체크아웃 후에 짐을 맡아 주시겠어요?", "reading": "chekeuaut hue jimeul mata jusigesseoyo", "ja": "チェックアウトのあと、荷物を預かっていただけますか？", "tokens": ["체크아웃", "후에", "짐을", "맡아", "주시겠어요"] }
       ] },
-      { "id": "ko-l4-03", "title": "くらべる", "items": [
+      { "id": "ko-l4-03", "title": "比べる", "items": [
         { "text": "더", "reading": "deo", "ja": "もっと" },
         { "text": "제일", "reading": "jeil", "ja": "いちばん" },
         { "text": "크다", "reading": "keuda", "ja": "大きい" },
@@ -188,7 +188,7 @@
         { "text": "한국어 발음은 생각보다 어렵지 않아요.", "reading": "hangugeo bareumeun saenggakboda eoryeopji anayo", "ja": "韓国語の発音は思ったより難しくありません。", "tokens": ["한국어", "발음은", "생각보다", "어렵지", "않아요"] },
         { "text": "이 가게에서 제일 싼 것은 뭐예요?", "reading": "i gageeseo jeil ssan geoseun mwoyeyo", "ja": "この店でいちばん安いものは何ですか？", "tokens": ["이", "가게에서", "제일", "싼", "것은", "뭐예요"] }
       ] },
-      { "id": "ko-l4-04", "title": "たのむ・すすめる", "items": [
+      { "id": "ko-l4-04", "title": "頼む・すすめる", "items": [
         { "text": "부탁", "reading": "butak", "ja": "お願い" },
         { "text": "도움", "reading": "doum", "ja": "助け" },
         { "text": "추천", "reading": "chucheon", "ja": "おすすめ" },
@@ -198,7 +198,7 @@
         { "text": "피곤할 때는 일찍 자는 게 좋아요.", "reading": "pigonhal ttaeneun iljjik janeun ge joayo", "ja": "疲れたときは早く寝たほうがいいです。", "tokens": ["피곤할", "때는", "일찍", "자는", "게", "좋아요"] },
         { "text": "이 근처의 맛있는 식당을 추천해 주세요.", "reading": "i geuncheoui masinneun sikdangeul chucheonhae juseyo", "ja": "この近くのおいしい食堂をすすめてください。", "tokens": ["이", "근처의", "맛있는", "식당을", "추천해", "주세요"] }
       ] },
-      { "id": "ko-l4-05", "title": "けいけん", "items": [
+      { "id": "ko-l4-05", "title": "経験", "items": [
         { "text": "경험", "reading": "gyeongheom", "ja": "経験" },
         { "text": "처음", "reading": "cheoeum", "ja": "初めて" },
         { "text": "외국", "reading": "oeguk", "ja": "外国" },
@@ -210,7 +210,7 @@
       ] }
     ] },
     { "id": "l5", "lessons": [
-      { "id": "ko-l5-01", "title": "いけんを いう", "items": [
+      { "id": "ko-l5-01", "title": "意見を言う", "items": [
         { "text": "의견", "reading": "uigyeon", "ja": "意見" },
         { "text": "생각", "reading": "saenggak", "ja": "考え" },
         { "text": "찬성", "reading": "chanseong", "ja": "賛成" },
@@ -220,7 +220,7 @@
         { "text": "왜 그렇게 생각하는지 이유를 말해 주세요.", "reading": "wae geureoke saenggakaneunji iyureul malhae juseyo", "ja": "なぜそう思うのか、理由を話してください。", "tokens": ["왜", "그렇게", "생각하는지", "이유를", "말해", "주세요"] },
         { "text": "제 생각에는 이 방법이 더 좋은 것 같아요.", "reading": "je saenggageneun i bangbeobi deo joeun geot gatayo", "ja": "私の考えでは、この方法のほうがよさそうです。", "tokens": ["제", "생각에는", "이", "방법이", "더", "좋은", "것", "같아요"] }
       ] },
-      { "id": "ko-l5-02", "title": "りゆうと じょうけん", "items": [
+      { "id": "ko-l5-02", "title": "理由と条件", "items": [
         { "text": "이유", "reading": "iyu", "ja": "理由" },
         { "text": "만약", "reading": "manyak", "ja": "もし" },
         { "text": "그래서", "reading": "geuraeseo", "ja": "だから" },
@@ -230,7 +230,7 @@
         { "text": "늦게 일어났기 때문에 아침을 못 먹었어요.", "reading": "neutge ireonatgi ttaemune achimeul mot meogeosseoyo", "ja": "遅く起きたので、朝ごはんを食べられませんでした。", "tokens": ["늦게", "일어났기", "때문에", "아침을", "못", "먹었어요"] },
         { "text": "만약 날씨가 좋으면 산에 갈 거예요.", "reading": "manyak nalssiga joeumyeon sane gal geoyeyo", "ja": "もし天気がよければ、山に行くつもりです。", "tokens": ["만약", "날씨가", "좋으면", "산에", "갈", "거예요"] }
       ] },
-      { "id": "ko-l5-03", "title": "こまったとき", "items": [
+      { "id": "ko-l5-03", "title": "困ったとき", "items": [
         { "text": "문제", "reading": "munje", "ja": "問題" },
         { "text": "경찰", "reading": "gyeongchal", "ja": "警察" },
         { "text": "지갑", "reading": "jigap", "ja": "さいふ" },
@@ -240,7 +240,7 @@
         { "text": "지갑을 잃어버렸는데 어떻게 하면 돼요?", "reading": "jigabeul ireobeoryeonneunde eotteoke hamyeon dwaeyo", "ja": "さいふをなくしたのですが、どうすればいいですか？", "tokens": ["지갑을", "잃어버렸는데", "어떻게", "하면", "돼요"] },
         { "text": "휴대폰이 고장 나서 연락할 수 없었어요.", "reading": "hyudaeponi gojang naseo yeollakal su eopseosseoyo", "ja": "携帯電話が故障して、連絡できませんでした。", "tokens": ["휴대폰이", "고장", "나서", "연락할", "수", "없었어요"] }
       ] },
-      { "id": "ko-l5-04", "title": "きもちを つたえる", "items": [
+      { "id": "ko-l5-04", "title": "気持ちを伝える", "items": [
         { "text": "기쁘다", "reading": "gippeuda", "ja": "うれしい" },
         { "text": "슬프다", "reading": "seulpeuda", "ja": "悲しい" },
         { "text": "걱정", "reading": "geokjeong", "ja": "心配" },
@@ -250,7 +250,7 @@
         { "text": "내일은 발표가 있어서 조금 걱정돼요.", "reading": "naeireun balpyoga isseoseo jogeum geokjeongdwaeyo", "ja": "明日は発表があるので、少し心配です。", "tokens": ["내일은", "발표가", "있어서", "조금", "걱정돼요"] },
         { "text": "친한 친구가 멀리 이사해서 조금 슬퍼요.", "reading": "chinhan chinguga meolli isahaeseo jogeum seulpeoyo", "ja": "仲のいい友だちが遠くに引っ越して、少し悲しいです。", "tokens": ["친한", "친구가", "멀리", "이사해서", "조금", "슬퍼요"] }
       ] },
-      { "id": "ko-l5-05", "title": "これからの けいかく", "items": [
+      { "id": "ko-l5-05", "title": "これからの計画", "items": [
         { "text": "계획", "reading": "gyehoek", "ja": "計画" },
         { "text": "꿈", "reading": "kkum", "ja": "夢" },
         { "text": "목표", "reading": "mokpyo", "ja": "目標" },

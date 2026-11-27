@@ -49,6 +49,31 @@ function icon(name) {
   return span;
 }
 
+// 句読点のあとでだけ折れるよう、文を句ごとのかたまりにする（語の途中で改行させない）
+const phrases = (text) => text.split(/(?<=[、。！？])/).map((t) => h('span', { class: 'ph' }, t));
+// 文節で折ると1〜3文字だけの行ができるとき（長い文節が行に入らないとき）は、
+// その要素だけ字を少し小さくし、それでもだめなら、ふつうの折り方に戻す
+function tidyBreaks(root) {
+  for (const el of root.querySelectorAll('.opt > span:first-child, .word--ja strong, .bubble, .foot__msg, .w__ja')) {
+    el.style.wordBreak = el.style.fontSize = '';
+    const base = parseFloat(getComputedStyle(el).fontSize);
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const hasShortLine = () => {
+      const lines = [...range.getClientRects()];
+      const size = parseFloat(getComputedStyle(el).fontSize);
+      return lines.length > 1 && lines.some((line) => line.width < size * 3.1);
+    };
+    for (const scale of [0.9, 0.8]) {
+      if (!hasShortLine()) break;
+      el.style.fontSize = `${base * scale}px`;
+    }
+    if (hasShortLine()) {
+      el.style.fontSize = '';
+      el.style.wordBreak = 'normal';
+    }
+  }
+}
 const num = (n) => h('span', { class: 'num' }, n.toLocaleString('ja-JP'));
 const foreign = (tag, lang, text, cls) => h(tag, { lang: lang.htmlLang, class: cls }, text);
 // 読み方（ピンイン・ローマ字）。ない言語では何も出さない
@@ -57,7 +82,7 @@ const reading = (item, lang) => item.reading && h('span', { class: 'reading', la
 // named：どの語の音かを名前に入れる。答える前の問題の札では、訳が答えになるので入れない
 function playButton(item, lang, small, named = true) {
   return h('button', {
-    class: `play${small ? ' play--s' : ''}`, type: 'button', 'aria-label': named ? `「${item.ja}」の おとを きく` : 'おとを きく',
+    class: `play${small ? ' play--s' : ''}`, type: 'button', 'aria-label': named ? `「${item.ja}」の音を聞く` : '音を聞く',
     onclick: () => speak(item.text, lang.id),
   }, icon('play'));
 }
@@ -94,7 +119,7 @@ function loadLang(langId) {
       if (!res.ok) throw new Error(`data/${langId}.json: ${res.status}`);
       return res.json();
     });
-    loading.catch(() => cache.delete(langId)); // 失敗は覚えない（「もういちど」で読み直す）
+    loading.catch(() => cache.delete(langId)); // 失敗は覚えない（「もう一度」で読み直す）
     cache.set(langId, loading);
   }
   return cache.get(langId);
@@ -102,6 +127,7 @@ function loadLang(langId) {
 
 function show(title, node) {
   app.replaceChildren(node);
+  tidyBreaks(app);
   document.title = title ? `${title} | ${APP_NAME}` : APP_NAME;
   live.textContent = '';
   window.scrollTo(0, 0);
@@ -139,11 +165,11 @@ async function route() {
 }
 
 function showLoadError() {
-  show('よみこめませんでした', h('div', { class: 'center' },
+  show('読み込めませんでした', h('div', { class: 'center' },
     pukuImg('oops', null, 'puku--l'),
-    h('h1', { tabindex: -1 }, 'よみこめませんでした'),
-    h('p', {}, '通信の状態を確かめて、もういちど試してください。'),
-    h('button', { class: 'btn', type: 'button', onclick: route }, 'もういちど'),
+    h('h1', { tabindex: -1 }, '読み込めませんでした'),
+    h('p', {}, phrases('通信の状態を確かめて、もう一度試してください。')),
+    h('button', { class: 'btn', type: 'button', onclick: route }, 'もう一度'),
     h('a', { class: 'btn btn--sub', href: '#/' }, 'ホームへ')));
 }
 
@@ -153,10 +179,10 @@ function showHome() {
   const today = localDate();
   const streak = currentStreak(state, today);
   const [mood, motion, line] = state.streak.last === today
-    ? ['happy', null, 'きょうも できたね。また あした！']
+    ? ['happy', null, '今日もできたね。また明日！']
     : streak === 0
-      ? ['sleep', null, 'ぷくは おひるねちゅう。はじめると おきるよ。']
-      : ['normal', 'sway', 'きょうも いっしょに やってみよう。'];
+      ? ['sleep', null, 'ぷくはお昼寝中。始めると起きるよ。']
+      : ['normal', 'sway', '今日も一緒にやってみよう。'];
   // 実在するレッスン ID（<言語>-l1〜l5-01〜05）だけ数える
   const doneCount = (lang) => LEVELS.reduce((n, level) => n
     + [1, 2, 3, 4, 5].filter((no) => state.done[`${lang.id}-${level.id}-0${no}`]).length, 0);
@@ -167,10 +193,10 @@ function showHome() {
       h('div', { class: 'hero hero--home' },
         pukuImg(mood, motion),
         h('div', {},
-          h('h1', { tabindex: -1 }, 'きょうは、', h('br'), 'どのことばにする？'),
-          h('p', {}, line))),
+          h('h1', { tabindex: -1 }, '今日は、', h('br'), 'どの言葉にする？'),
+          h('p', {}, phrases(line)))),
       h('dl', { class: 'stats' },
-        h('div', {}, h('dt', {}, 'つづけた日数'), h('dd', {}, num(streak), '日')),
+        h('div', {}, h('dt', {}, '続けた日数'), h('dd', {}, num(streak), '日')),
         h('div', {}, h('dt', {}, 'ポイント'), h('dd', {}, h('span', { class: 'dot' }), num(state.points), 'pt')))),
     h('div', { class: 'stack' },
       h('ul', { class: 'cards' }, LANGS.map((lang) => h('li', {},
@@ -178,13 +204,13 @@ function showHome() {
           foreign('span', lang, lang.badge, 'badge'),
           h('span', { class: 'card__name' }, lang.name, foreign('span', lang, lang.native)),
           h('span', { class: 'card__count' },
-            h('span', { class: 'sr-only' }, 'おわったレッスン '),
+            h('span', { class: 'sr-only' }, '終わったレッスン '),
             num(doneCount(lang)), ` / ${LESSONS_PER_LANG}`))))),
       !saved && h('p', { class: 'notice' }, 'この端末では進み具合を保存できません。'),
       h('button', {
         class: 'link', type: 'button', style: 'justify-self:start',
         onclick: () => {
-          if (!confirm('ポイント・つづけた日数・かんりょうの印をすべて消します。よろしいですか？')) return;
+          if (!confirm('ポイント・続けた日数・完了の印をすべて消します。よろしいですか？')) return;
           reset(storage);
           ({ state, saved } = load(storage));
           showHome();
@@ -199,11 +225,11 @@ function showLessons(lang, data) {
   const openLevel = data.levels.find((lv) => !lv.lessons.every(isDone)) ?? data.levels[0];
 
   show(lang.name, h('div', { class: 'stack' },
-    h('a', { class: 'back', href: '#/', style: 'justify-self:start' }, icon('back'), 'ことばを えらぶ'),
+    h('a', { class: 'back', href: '#/', style: 'justify-self:start' }, icon('back'), '言葉を選ぶ'),
     h('p', { class: 'langline' }, foreign('span', lang, lang.badge, 'badge'), h('span', {}, lang.name), foreign('span', lang, lang.native)),
     h('div', { class: 'hero' },
       pukuImg('normal', 'sway'),
-      h('div', {}, h('h1', { tabindex: -1 }, 'レッスンを えらぼう'), h('p', {}, 'すきな ところから どうぞ。'))),
+      h('div', {}, h('h1', { tabindex: -1 }, 'レッスンを選ぼう'), h('p', {}, '好きなところからどうぞ。'))),
     !hasVoice(lang.id) && h('p', { class: 'notice' },
       `この端末には${lang.name}の声がないので、聞き取りは文字の問題に替わります。`),
     data.levels.map((level, i) => h('details', { class: 'level', open: level === openLevel },
@@ -211,7 +237,7 @@ function showLessons(lang, data) {
         h('span', { class: 'head' }, `レベル${i + 1}`),
         h('span', { class: 'level__name' }, LEVELS.find((l) => l.id === level.id)?.name ?? ''),
         h('span', { class: 'card__count' },
-          h('span', { class: 'sr-only' }, 'おわったレッスン '),
+          h('span', { class: 'sr-only' }, '終わったレッスン '),
           num(level.lessons.filter(isDone).length), ` / ${level.lessons.length}`)),
       h('ol', { class: 'lessons' }, level.lessons.map((lesson, n) => {
         const done = state.done[lesson.id];
@@ -220,7 +246,7 @@ function showLessons(lang, data) {
           h('span', { class: 'lesson__body' },
             h('span', { class: 'lesson__title head' }, lesson.title),
             h('span', { class: 'lesson__state' }, done
-              ? ['かんりょう・さいこう ', num(done.best), ' / 10']
+              ? ['完了・最高 ', num(done.best), ' / 10']
               : 'まだ'))));
       }))))));
 }
@@ -231,13 +257,13 @@ function showWords(lang, data, level, lesson) {
   const voice = hasVoice(lang.id);
   const levelNo = LEVELS.findIndex((l) => l.id === level.id) + 1;
   show(lesson.title, h('div', { class: 'stack' },
-    h('a', { class: 'back', href: `#/${lang.id}`, style: 'justify-self:start' }, icon('back'), 'レッスンいちらん'),
+    h('a', { class: 'back', href: `#/${lang.id}`, style: 'justify-self:start' }, icon('back'), 'レッスン一覧'),
     h('div', { class: 'hero' },
       pukuImg('normal', 'sway'),
       h('div', {},
         h('h1', { tabindex: -1 }, lesson.title),
         h('p', {}, `${lang.name}・レベル${levelNo} ${LEVELS[levelNo - 1]?.name ?? ''}`),
-        h('p', { class: 'bubble' }, 'まずは ことばを ながめてみよう。'))),
+        h('p', { class: 'bubble' }, 'まずは言葉をながめてみよう。'))),
     h('ul', { class: 'words' }, lesson.items.map((item) => h('li', {},
       h('div', { class: 'w' },
         foreign('span', lang, item.text, 'w__text'),
@@ -245,15 +271,15 @@ function showWords(lang, data, level, lesson) {
         h('span', { class: 'w__ja' }, item.ja)),
       voice && playButton(item, lang, true)))),
     h('div', { class: 'startbar' },
-      h('button', { class: 'btn', type: 'button', onclick: () => startQuiz(lang, data, level, lesson) }, 'はじめる'))));
+      h('button', { class: 'btn', type: 'button', onclick: () => startQuiz(lang, data, level, lesson) }, '始める'))));
 }
 
 // ---------- 問題 ----------
 
 const PROMPTS = {
-  choice: 'いみを えらんでね',
-  listen: 'きいて、いみを えらんでね',
-  order: 'ならべて ぶんを つくってね',
+  choice: '意味を選んでね',
+  listen: '聞いて、意味を選んでね',
+  order: '並べて文を作ってね',
 };
 
 function startQuiz(lang, data, level, lesson) {
@@ -268,20 +294,20 @@ function startQuiz(lang, data, level, lesson) {
 
   const puku = pukuImg('normal', null, 'puku--s');
   const fill = h('i');
-  const bar = h('div', { class: 'bar', role: 'progressbar', 'aria-label': 'すすみぐあい', 'aria-valuemin': 0, 'aria-valuemax': session.length }, fill);
+  const bar = h('div', { class: 'bar', role: 'progressbar', 'aria-label': '進み具合', 'aria-valuemin': 0, 'aria-valuemax': session.length }, fill);
   const count = h('p', { class: 'count' });
   const say = h('p', { class: 'bubble', tabindex: -1 });
   const body = h('div', { class: 'qbody' });
   const foot = h('div', { class: 'foot' });
 
   show(lesson.title, h('div', { class: 'quiz' },
-    h('h1', { class: 'sr-only', tabindex: -1 }, `${lesson.title}の もんだい`),
+    h('h1', { class: 'sr-only', tabindex: -1 }, `${lesson.title}の問題`),
     h('div', { class: 'top' },
       h('a', {
         class: 'x', href: `#/${lang.id}`, 'aria-label': 'やめる',
         // 途中でやめると成績が残らないので、確かめてから抜ける
         onclick: (e) => {
-          if (!confirm('いまやめると、このレッスンの成績は残りません。やめますか？')) e.preventDefault();
+          if (!confirm('今やめると、このレッスンの成績は残りません。やめますか？')) e.preventDefault();
         },
       }, icon('close')),
       bar, count),
@@ -297,10 +323,10 @@ function startQuiz(lang, data, level, lesson) {
     live.textContent = '';
     const at = retry ? session.length : index + 1;
     bar.setAttribute('aria-valuenow', at);
-    bar.setAttribute('aria-valuetext', retry ? 'もういちど' : `${session.length}もんちゅう ${at}もんめ`);
+    bar.setAttribute('aria-valuetext', retry ? 'もう一度' : `${session.length}問中 ${at}問目`);
     fill.style.width = `${(at / session.length) * 100}%`;
-    count.replaceChildren(retry ? 'もういちど' : h('span', { class: 'num' }, `${index + 1} / ${session.length}`));
-    say.textContent = PROMPTS[q.type];
+    count.replaceChildren(retry ? 'もう一度' : h('span', { class: 'num' }, `${index + 1} / ${session.length}`));
+    say.replaceChildren(...phrases(PROMPTS[q.type]));
     foot.className = 'foot';
     foot.replaceChildren();
 
@@ -318,6 +344,7 @@ function startQuiz(lang, data, level, lesson) {
     if (q.type === 'order') orderQuestion(q, done);
     else choiceQuestion(q, done);
     if (moveFocus) say.focus({ preventScroll: true });
+    tidyBreaks(app);
     window.scrollTo(0, 0); // 前の問題で下に送っていても、× と進み具合の棒が見える所へ戻す
   }
 
@@ -350,7 +377,7 @@ function startQuiz(lang, data, level, lesson) {
         onclick: () => speak(item.text, lang.id, { slow, onError: () => reveal(true) }),
       }, !slow && icon('play'), label);
       card = h('div', { class: 'word' }, h('div', { class: 'listen' },
-        listenButton('おとを きく', false), listenButton('ゆっくり', true), text, read, note, textButton));
+        listenButton('音を聞く', false), listenButton('ゆっくり', true), text, read, note, textButton));
     } else {
       card = h('div', { class: 'word' },
         voice && playButton(item, lang, false, false),
@@ -366,10 +393,10 @@ function startQuiz(lang, data, level, lesson) {
           b.disabled = true;
           if (b.dataset.choice === q.answer) {
             b.classList.add('is-correct');
-            b.append(h('span', { class: 'opt__tag' }, 'せいかい', icon('check')));
+            b.append(h('span', { class: 'opt__tag' }, '正解', icon('check')));
           } else if (b === chosen) {
             b.classList.add('is-wrong');
-            b.append(h('span', { class: 'opt__tag' }, 'あなたの こたえ'));
+            b.append(h('span', { class: 'opt__tag' }, 'あなたの答え'));
           }
         }
         afterAnswer();
@@ -383,8 +410,8 @@ function startQuiz(lang, data, level, lesson) {
   function orderQuestion(q, done) {
     const picked = []; // 選んだ札の番号（同じ文字の札が2枚あっても区別する）
     let locked = false;
-    const answer = h('div', { class: 'answer', role: 'group', 'aria-label': 'こたえの ならび' });
-    const pool = h('div', { class: 'tiles', role: 'group', 'aria-label': 'ふだ' });
+    const answer = h('div', { class: 'answer', role: 'group', 'aria-label': '答えの並び' });
+    const pool = h('div', { class: 'tiles', role: 'group', 'aria-label': '札' });
     const check = h('button', {
       class: 'btn', type: 'button',
       onclick: () => {
@@ -395,20 +422,20 @@ function startQuiz(lang, data, level, lesson) {
         if (!ok) answer.classList.add('is-wrong');
         done(ok, [answer]);
       },
-    }, 'こたえあわせ');
+    }, '答え合わせ');
 
     function render(focusTile) {
       answer.replaceChildren(...(picked.length
         ? picked.map((i) => h('button', {
-          // lang は中の文字にだけ付ける（ボタンに付けると「を取りのぞく」まで外国語として読まれる）
+          // lang は中の文字にだけ付ける（ボタンに付けると「を取り除く」まで外国語として読まれる）
           class: 'tile', type: 'button', disabled: locked,
-          'aria-label': `${q.tiles[i]} を取りのぞく`,
+          'aria-label': `${q.tiles[i]} を取り除く`,
           onclick: () => {
             picked.splice(picked.indexOf(i), 1);
             render(i);
           },
         }, foreign('span', lang, q.tiles[i])))
-        : [h('span', { class: 'answer__empty' }, 'ここに ならぶよ')]));
+        : [h('span', { class: 'answer__empty' }, 'ここに並ぶよ')]));
       pool.replaceChildren(...q.tiles.map((tile, i) => h('button', {
         class: 'tile', type: 'button', lang: lang.htmlLang, disabled: locked || picked.includes(i),
         onclick: () => {
@@ -430,23 +457,24 @@ function startQuiz(lang, data, level, lesson) {
   function showFeedback(q, isCorrect, keep) {
     const { item } = q;
     setMood(puku, isCorrect ? 'happy' : 'oops', isCorrect ? 'bounce' : 'wobble');
-    say.textContent = isCorrect ? 'やったね！' : (retry ? 'だいじょうぶ、つぎが あるよ。' : 'だいじょうぶ、あとで もういちど でるよ。');
+    say.replaceChildren(...phrases(isCorrect ? 'やったね！' : (retry ? 'だいじょうぶ、次があるよ。' : 'だいじょうぶ、あとでもう一度出るよ。')));
     // 選ぶ・聞く問題の原文と訳は、上の問題の札と選択肢に出ている。並べ替えで間違えたときだけ、正しい文をここに出す
     const showAnswer = q.type === 'order' && !isCorrect;
     const message = isCorrect
-      ? (retry ? ['こんどは できたね。'] : ['ぷくも うれしい。', h('span', { class: 'num' }, '+10'), ' ポイント'])
-      : [showAnswer ? 'せいかいは これだよ。' : `せいかいは「${item.ja}」`];
-    const next = h('button', { class: 'btn', type: 'button', onclick: goNext }, 'つぎへ');
+      ? (retry ? ['今度はできたね。'] : ['ぷくもうれしい。', h('span', { class: 'num' }, '+10'), ' ポイント'])
+      : [showAnswer ? '正解はこれだよ。' : `正解は「${item.ja}」`];
+    const next = h('button', { class: 'btn', type: 'button', onclick: goNext }, '次へ');
     foot.className = `foot ${isCorrect ? 'foot--ok' : 'foot--ng'}`;
     foot.replaceChildren(...[
       h('div', { class: 'foot__head' },
         h('div', {},
-          h('h2', {}, isCorrect ? 'せいかい！' : 'おしい！'),
+          h('h2', {}, isCorrect ? '正解！' : 'おしい！'),
           h('p', { class: 'foot__msg' }, message)),
         voice && playButton(item, lang, true)),
       showAnswer && h('div', { class: 'ans' }, foreign('strong', lang, item.text), reading(item, lang)),
       next].filter(Boolean));
-    live.replaceChildren(isCorrect ? 'せいかい！ ' : 'おしい。せいかいは ', foreign('span', lang, item.text), `、${item.ja}`);
+    live.replaceChildren(isCorrect ? '正解！ ' : 'おしい。正解は ', foreign('span', lang, item.text), `、${item.ja}`);
+    tidyBreaks(app);
     next.focus({ preventScroll: true });
 
     // 小さい画面では枠が下に貼りつくので、正解と自分の答えが枠の上に見える所まで送る
@@ -477,18 +505,18 @@ function startQuiz(lang, data, level, lesson) {
     const good = correct >= GOOD_SCORE;
     const all = data.levels.flatMap((lv) => lv.lessons);
     const nextLesson = all[all.indexOf(lesson) + 1]; // 同じ言語の次のレッスン（レベルをまたぐ）
-    const again = h('button', { class: 'btn btn--sub', type: 'button', onclick: () => startQuiz(lang, data, level, lesson) }, 'もういちど');
-    const toList = h('a', { class: `btn${nextLesson ? ' btn--sub' : ''}`, href: `#/${lang.id}` }, 'レッスンいちらんへ');
-    show(`${lesson.title}の けっか`, h('div', { class: 'center' },
+    const again = h('button', { class: 'btn btn--sub', type: 'button', onclick: () => startQuiz(lang, data, level, lesson) }, 'もう一度');
+    const toList = h('a', { class: `btn${nextLesson ? ' btn--sub' : ''}`, href: `#/${lang.id}` }, 'レッスン一覧へ');
+    show(`${lesson.title}の結果`, h('div', { class: 'center' },
       pukuImg(good ? 'happy' : 'normal', good ? 'bounce' : null, 'puku--l'),
-      h('h1', { tabindex: -1 }, good ? 'よく できたね！' : 'おつかれさま！'),
-      h('p', { class: 'score' }, num(session.length), 'もんちゅう', num(correct), 'もん せいかい'),
+      h('h1', { tabindex: -1 }, good ? 'よくできたね！' : 'おつかれさま！'),
+      h('p', { class: 'score' }, num(session.length), '問中', num(correct), '問正解'),
       h('dl', { class: 'stats' },
-        h('div', {}, h('dt', {}, 'もらった ポイント'), h('dd', {}, h('span', { class: 'dot' }), h('span', { class: 'num' }, `+${correct * 10}`), 'pt')),
-        h('div', {}, h('dt', {}, 'つづけた日数'), h('dd', {}, num(currentStreak(state, localDate())), '日'))),
+        h('div', {}, h('dt', {}, 'もらったポイント'), h('dd', {}, h('span', { class: 'dot' }), h('span', { class: 'num' }, `+${correct * 10}`), 'pt')),
+        h('div', {}, h('dt', {}, '続けた日数'), h('dd', {}, num(currentStreak(state, localDate())), '日'))),
       !saved && h('p', { class: 'notice' }, 'この端末では進み具合を保存できません。'),
-      nextLesson && h('a', { class: 'btn', href: `#/${lang.id}/${nextLesson.id}` }, 'つぎのレッスンへ'),
-      // 主ボタンを上に：次のレッスンがなければ「レッスンいちらんへ」が主
+      nextLesson && h('a', { class: 'btn', href: `#/${lang.id}/${nextLesson.id}` }, '次のレッスンへ'),
+      // 主ボタンを上に：次のレッスンがなければ「レッスン一覧へ」が主
       nextLesson ? [again, toList] : [toList, again]));
   }
 }

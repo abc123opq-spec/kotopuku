@@ -75,10 +75,12 @@ h1, h2, .head {
   letter-spacing: .04em;
   line-height: 1.4;
 }
-/* 分かち書きのひらがなは、空白の所でだけ折る（1〜2文字だけ次の行に落ちないように） */
-h1, h2, .head, .bubble, .hero p, .btn, .foot__msg, .lesson__state { word-break: keep-all; overflow-wrap: anywhere; }
+/* 日本語の折り返し：行頭・行末の禁則を守り、1〜2文字だけ次の行に落ちにくくする。見出しは行の長さをそろえる */
+/* auto-phrase：日本語を文節の切れ目で折る（対応していないブラウザでは、ふつうの折り方になる） */
+body { line-break: strict; word-break: auto-phrase; overflow-wrap: anywhere; text-wrap: pretty; }
+h1, h2, .head, .bubble, .hero p, .center p, .foot__msg, .word--ja strong, .opt { text-wrap: balance; }
 :lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
-.opt, .w__ja, .word--ja strong, .notice { text-wrap: pretty; }
+.ph { display: inline-block; }
 h1:focus { outline: none; } /* 画面が替わったときに移すだけのフォーカス */
 
 button, a { font: inherit; color: inherit; }

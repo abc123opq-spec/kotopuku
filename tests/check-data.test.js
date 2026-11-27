@@ -38,7 +38,7 @@ function make(lang) {
           ? { text: `我是学${k}x${i}。`, reading: `wǒ shì xué${k}x${i}`, ja: `文${k}-${i}です。`, tokens: ['我', '是', `学${k}x${i}`] }
           : { text: `This is n${k}x${i}.`, ja: `文${k}-${i}です。`, tokens: ['this', 'is', `n${k}x${i}`] });
       }
-      return { id: `${lang}-l${lv}-0${n}`, title: 'あいさつ', items };
+      return { id: `${lang}-l${lv}-0${n}`, title: '自己紹介', items };
     }),
   }));
   return { lang, levels };
@@ -67,7 +67,7 @@ const broken = [
   ['ID の順番ちがい', 'en', (d) => { lesson(d, 0, 1).id = 'en-l1-03'; }],
   ['項目が7つ', 'en', (d) => { items(d).shift(); }],
   ['文が2つ', 'en', (d) => { delete items(d)[7].tokens; }],
-  ['title に漢字', 'en', (d) => { lesson(d).title = '挨拶'; }],
+  ['title が空', 'en', (d) => { lesson(d).title = ''; }],
   ['title がない', 'en', (d) => { delete lesson(d).title; }],
   ['知らないキー reeding', 'en', (d) => { items(d)[0].reeding = 'x'; }],
   ['text の末尾に空白', 'en', (d) => { items(d)[0].text += ' '; }],

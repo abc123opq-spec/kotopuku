@@ -14,7 +14,6 @@ const TOKENS_MAX = 8;
 const ITEM_KEYS = ['text', 'ja', 'reading', 'tokens'];
 const PUNCT = /[.,!?;:¿¡。，、？！；：…"“”«»]/g;
 const BAD_SPACE = /^\s|\s$|\s\s|[\t\n\r　]/;
-const HAN = /\p{Script=Han}/u;
 const CURLY = /[’‘]/;
 const HALF_PUNCT = /[.,?!]/;
 const FULL_PUNCT = /[。，、？！；：]/;
@@ -53,7 +52,6 @@ export function validateLang(data, langId) {
       const id = lesson?.id ?? wantId;
       if (lesson?.id !== wantId) errors.push(`${id}: レッスン ID が形・順番どおりではありません（ここは「${wantId}」）`);
       if (!isText(lesson?.title)) errors.push(`${id}: title がありません`);
-      else if (HAN.test(lesson.title)) errors.push(`${id}: title「${lesson.title}」に漢字があります（ひらがな・カタカナで書く）`);
 
       const items = Array.isArray(lesson?.items) ? lesson.items : [];
       if (items.length !== ITEMS_PER_LESSON) errors.push(`${id}: 項目は${ITEMS_PER_LESSON}つ必要です（いま${items.length}つ）`);
